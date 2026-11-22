@@ -34,5 +34,13 @@ def test_model_and_loss():
     print(f"[PASS] Forward & backward pass successful! Loss: {loss.item():.4f}")
 
 
+def test_unknown_architecture_is_rejected():
+    try:
+        build_segmentation_model(architecture="DeepLabV3Plus", encoder_weights=None)
+    except ValueError:
+        return
+    raise AssertionError("The factory must not silently ignore unsupported architectures")
+
+
 if __name__ == "__main__":
     test_model_and_loss()

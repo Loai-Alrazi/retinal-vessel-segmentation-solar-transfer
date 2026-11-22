@@ -141,6 +141,8 @@ def build_segmentation_model(
     """
     Factory function for building segmentation model.
     """
+    if architecture.lower() != "unet":
+        raise ValueError(f"Unsupported architecture: {architecture!r}; only 'Unet' is implemented")
     pretrained = bool(encoder_weights and encoder_weights.lower() != "none")
     return TimmUNet(
         encoder_name=encoder_name,
