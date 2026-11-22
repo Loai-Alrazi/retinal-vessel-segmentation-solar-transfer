@@ -9,6 +9,8 @@ def sliding_positions(length: int, window_size: int, stride: int) -> List[int]:
         raise ValueError("length, window_size, and stride must be positive")
     if window_size > length:
         raise ValueError("window_size cannot exceed the image dimension")
+    if stride > window_size:
+        raise ValueError("stride cannot exceed window_size without leaving gaps")
 
     positions = list(range(0, length - window_size + 1, stride))
     last = length - window_size
