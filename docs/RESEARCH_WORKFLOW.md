@@ -111,3 +111,18 @@ Save as `docs/handoffs/YYYY-MM-DD_HHMM_<topic>.md`. Verify it by reading the fil
 7. **Open findings, risks and unresolved decisions,** including what awaits owner approval.
 8. **The exact next step:** its dependencies, acceptance criteria and estimated cost.
 9. **Resumption instructions:** what to read and what *not* to redo.
+
+## 9. Decision authority and completion discipline
+
+**Authority.** The lead decides every scientific and engineering question and records it in the decision record, giving evidence, alternatives, trade-offs, cost, risk and acceptance criteria in proportion to the decision's weight. The owner is asked only to authorize:
+- resources above the limits in `CLAUDE.md`;
+- destructive, irreversible or remote actions;
+- changes to the project's objectives.
+
+Each request carries the lead's concluded recommendation, the evidence, the expected consequences and the exact authorization needed.
+
+**Binding scope.** The active completion plan (capstone: DR-001 §11.5) lists every remaining item with its acceptance criterion, plus the closed WON'T list. Each task serves one plan item. New work enters the plan only through a decision-record amendment that cites new evidence and the work's expected contribution to the final objective.
+
+**Settled ground.** Completed runs, scored test sets, acceptance criteria and recorded decisions stay fixed. A decision is reopened only on new evidence, recorded in an amendment. Acceptance criteria are defined before results and keep their wording afterwards.
+
+**Done.** When the plan's stopping conditions hold, the lead writes the final handoff and stops development.
