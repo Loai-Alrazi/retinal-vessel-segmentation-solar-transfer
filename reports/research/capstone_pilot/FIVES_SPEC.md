@@ -75,3 +75,10 @@ Inference at the HRF scale is about 1.3× an HRF image.
 | Deliverable: 3 models × flip4 × 200 images | ≈ 1.0 GPU-h |
 | Native-resolution diagnostic | ≈ 0.1 GPU-h |
 | **Total** | **≈ 2.2 GPU-h**, above the 30 GPU-min limit, so it needs **owner approval**. A `bench` on 5 training images gives the measured figure for the request. |
+
+## 7. Amendment A2 (2026-11-27, before any FIVES image, label or prediction was viewed)
+
+Recorded in DR-001 §9.
+- **The AC4 model is fixed:** the C2 deliverable. No FIVES result is used to choose between models, including any post-hoc model. A post-hoc model's FIVES numbers are a flagged secondary. A choice needed after FIVES predictions exist requires a new, separately pre-registered untouched test set. The FIVES training labels remain unused.
+- **Transfer statements** cite only the paired contrasts in §5, never the AC4 deliverable. Dice contrasts stay exploratory.
+- **NI on FIVES** is not pre-registered. Any NI reading is exploratory unless this spec is amended before the first FIVES prediction.

@@ -157,3 +157,10 @@ These are all recorded in DR-001 Amendment A1:
 - AP is confirmatory only on FIVES.
 
 The window FOV ≥ 0.90 requirement and the image permutation implement the Stage 2-LS spec in `STAGE1_REPORT.md` §4.
+
+## 11. Amendment A2 (2026-11-27, before any C2 run and before `analyze`)
+
+Recorded in DR-001 §9. It changes no rule in §6.
+- **§8, AC2 aggregation.** AC2 is assessed on the mean over the 30 test images of per-image Dice and per-image full-FOV AUC. Pooled Dice and pooled full-FOV AUC are also reported. If the two aggregations disagree on pass/fail, AC2 is reported as AGGREGATION-DEPENDENT.
+- **§8, post-hoc recipe change.** Such a change is selected and frozen on HRF validation alone. Its FIVES result is a flagged post-hoc secondary and never replaces the deliverable in AC4. "FIVES is its primary evaluation" means *reported on*, not *selected on*.
+- **§6, NI reading.** "Non-inferior" is written only when the rule returns NON-INFERIOR; otherwise "non-inferiority not shown". There is no equivalence claim. NI is stated per budget, and there is no "at some budget" NI statement. The one-sided replicate-t NI p-value (H0: Δ ≤ −1 pp) is reported beside the rule; it does not replace it.
