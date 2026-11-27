@@ -127,7 +127,8 @@ Replicate 4 ran about 1.7× slower in all three arms, most likely because of ext
 
 **M1. No meaningful Dice gain from the solar encoder at a one-image budget, under the shared recipe.** Both arms used one learning rate, schedule and normalization. The CI upper bound of +0.53/+0.62 pp excludes the pre-registered +1 pp effect **for this sampling recipe**: 5 replicates over 4 distinct training images, with solar fold, seed and image varying together. Recipes tuned separately for each initialization were not tested. This scope was tightened after the DR-001 critic review.
 
-**M2. Solar init is non-inferior on Dice.** The CI lower bound is −0.29 pp.
+**M2. Solar init shows no Dice loss larger than about 0.3 pp.** The 95% CI lower bounds are −0.27 pp (crossed) and −0.29 pp (replicate t).
+*Amended 2026-11-27 (DR-001 A1 #3):* this sentence first read "non-inferior". No non-inferiority margin was pre-registered for Stage 1, so it is an estimate, not a formal NI test. C1 and C2 pre-register a margin of 1.0 pp.
 
 **M3. The same SOL encoder ranks pixels better.**
 - AP rises by +1.07 pp in 5/5 replicates and on 88% of image × replicate pairs.
