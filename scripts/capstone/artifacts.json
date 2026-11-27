@@ -1,0 +1,219 @@
+[
+ {
+  "tier": "deliverable",
+  "path": "data/interim/capstone_pilot/weights/IN_b12_r0.pth",
+  "bytes": 55053050,
+  "sha256": "175635929b9c87f6c59c42626912a70d675fcd40f518edc9047309479d25f7aa",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "deliverable",
+  "path": "data/interim/capstone_pilot/weights/IN_b12_r1.pth",
+  "bytes": 55053050,
+  "sha256": "39009cc221b6e23c693f633abf50dc7bdb85b2ff09ecaca65d9bd0867f22b39c",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "deliverable",
+  "path": "data/interim/capstone_pilot/weights/IN_b12_r2.pth",
+  "bytes": 55053050,
+  "sha256": "ab3a83b43405440b2965761be902ec43400104b761a18328185d7237112f076a",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/IN_w16_r0.pth",
+  "bytes": 55053050,
+  "sha256": "8eab218055b8ba2df25c6473f9d6c987be78fb99414fa06459fdb38a1aadf30d",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/IN_w16_r1.pth",
+  "bytes": 55053050,
+  "sha256": "a6491f2a7ceaf56674fa503e6202fa4bc132505afd084acabad11c54689021d1",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/IN_w16_r2.pth",
+  "bytes": 55053050,
+  "sha256": "7af99b49823e8c8126cf3e604f905c57b48634f8b51b5ab331d8d8d4c6cf08b9",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/IN_w16_r3.pth",
+  "bytes": 55053050,
+  "sha256": "744cf3594d35f735daadafec9a7dcddbc2f41d0520838fa8a021cd43b8c8dec7",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/IN_w16_r4.pth",
+  "bytes": 55053050,
+  "sha256": "0444ed22451463832f093b976774c6db3a1728033c49601014a10aa4bc39cbd2",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_w16_r0.pth",
+  "bytes": 55053841,
+  "sha256": "42ac720f3abb8d98da166be40daf5ef7415665afec2daff4de144f599bb9f724",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_w16_r1.pth",
+  "bytes": 55053841,
+  "sha256": "3bd9a9a159fc4890944266e09702f14e8732b778566096a67421b3e75b18a484",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_w16_r2.pth",
+  "bytes": 55053841,
+  "sha256": "8a4f4b95595df9c78fd8ea881ae63a37ab8e7389b9d3a6f4263f1674d8849b07",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_w16_r3.pth",
+  "bytes": 55053841,
+  "sha256": "9652bcad9bd49349addf2ac5b39e2cfb0cc22c6a913e3518ca9355a2418398a2",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_w16_r4.pth",
+  "bytes": 55053841,
+  "sha256": "21ba4184a440f739bb2126ba3f9760923ab0e02cac93372b888e4fbf842b526b",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_b12_r0.pth",
+  "bytes": 55053841,
+  "sha256": "b35387f0b5a232fcdcd786a7794e75b9e6e29362b78b8bb9a12fb667e1f99c9a",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_b12_r1.pth",
+  "bytes": 55053841,
+  "sha256": "6ae4009fbe991257274f55e8ff4daca2db73c75f0662b847bf091e9c1ac68fcb",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "data/interim/capstone_pilot/weights/SOL_b12_r2.pth",
+  "bytes": 55053841,
+  "sha256": "4e94a519dec184f477050200cd005ac558f5759f46a0727b11bf58ac36aff349",
+  "source": "trained by pilot_hrf.py; sha256 also recorded in the run JSONs under reports/research/capstone_pilot/runs/"
+ },
+ {
+  "tier": "audit",
+  "path": "models/best_model_densenet_fold0.pth",
+  "bytes": 164376531,
+  "sha256": "6c1fe730e84ec19c737ee537d3c524382460192e2e0f3a5b8f415d4308ea89cd",
+  "source": "solar-filament DenseNet121-UNet fold checkpoints (owner's solar project; read-only inputs)"
+ },
+ {
+  "tier": "audit",
+  "path": "models/best_model_densenet_fold1.pth",
+  "bytes": 164376531,
+  "sha256": "a9e73f79bdb9fc86978d3bee675a405361ea923a22fa3a3f81aad68ec4447593",
+  "source": "solar-filament DenseNet121-UNet fold checkpoints (owner's solar project; read-only inputs)"
+ },
+ {
+  "tier": "audit",
+  "path": "models/best_model_densenet_fold2.pth",
+  "bytes": 164376531,
+  "sha256": "2882b52b82e6cbc88ff14d914635d126f1642b804fb7cee64ef22f3dc5f70360",
+  "source": "solar-filament DenseNet121-UNet fold checkpoints (owner's solar project; read-only inputs)"
+ },
+ {
+  "tier": "audit",
+  "path": "models/best_model_densenet_fold3.pth",
+  "bytes": 164376531,
+  "sha256": "91ac4608272d4c766c5c7b31ba88dd093ecd85e381b320f17a473158ddcccb1e",
+  "source": "solar-filament DenseNet121-UNet fold checkpoints (owner's solar project; read-only inputs)"
+ },
+ {
+  "tier": "audit",
+  "path": "models/best_model_densenet_fold4.pth",
+  "bytes": 164376531,
+  "sha256": "c2b55344d612e108c38d714a20c0ed79a7c732ffd67f8580739af3e69abca3e0",
+  "source": "solar-filament DenseNet121-UNet fold checkpoints (owner's solar project; read-only inputs)"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/healthy.zip",
+  "bytes": 19295899,
+  "sha256": "a4ce863b87371cecca8c841c4f7d8b06e39c5298fc78b103c35781bdb7eff389",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/healthy_fovmask.zip",
+  "bytes": 419883,
+  "sha256": "902395ade3d05c7e01a240bd0a41cb6b5eac903aab61b5c2d92655f0f9258b45",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/healthy_manualsegm.zip",
+  "bytes": 1648939,
+  "sha256": "2f8c67ee83e9ba16707119aa9ad98ad978c70566d467fe84b328854528ef16b8",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/glaucoma.zip",
+  "bytes": 21732825,
+  "sha256": "c3428a5eb971ce3165f21463c3e6bf0758531e30035303236b785e6b2d005071",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/glaucoma_fovmask.zip",
+  "bytes": 418784,
+  "sha256": "7f2413d3b321fa29452564ca7460be59fbc5e9f0291adb5499bc1dd12ac24632",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/glaucoma_manualsegm.zip",
+  "bytes": 1608242,
+  "sha256": "ad3a0a39d2226a66da2c4072e031e23be9d27c8804e9a314db3ae757fc6f910a",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/diabetic_retinopathy.zip",
+  "bytes": 29249219,
+  "sha256": "278630bea52c2096dbfa4b6486647ea60e56db1d67f1308dab2ff4383481a244",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/diabetic_retinopathy_fovmask.zip",
+  "bytes": 416992,
+  "sha256": "2910ccfbffd196c2048dfe7b63d19a9aedba0f7d9a20c2d85d97865ef0a9a211",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/hrf/zips/diabetic_retinopathy_manualsegm.zip",
+  "bytes": 1524938,
+  "sha256": "5d949ed31d4b825f33b7b14123d21f2562588c8bcbaf33984ddd51ed706d6dbd",
+  "source": "HRF (Budai et al. 2013), CC BY 4.0: https://www5.cs.fau.de/research/data/fundus-images/"
+ },
+ {
+  "tier": "data",
+  "path": "data/external/fives_download/FIVES.rar",
+  "bytes": 1764974308,
+  "sha256": "be72f9af286b107bcebcc08a9dae7fc55c3fb0959409b689e14c72f9fdc4ad8e",
+  "source": "FIVES (Jin et al. 2022), CC BY 4.0, md5 789c80dd5376a82063e27fa49192bac9: https://figshare.com/articles/figure/FIVES_A_Fundus_Image_Dataset_for_AI-based_Vessel_Segmentation/19688169"
+ }
+]
