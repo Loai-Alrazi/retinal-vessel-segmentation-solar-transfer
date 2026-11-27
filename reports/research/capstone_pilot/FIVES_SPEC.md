@@ -82,3 +82,44 @@ Recorded in DR-001 §9.
 - **The AC4 model is fixed:** the C2 deliverable. No FIVES result is used to choose between models, including any post-hoc model. A post-hoc model's FIVES numbers are a flagged secondary. A choice needed after FIVES predictions exist requires a new, separately pre-registered untouched test set. The FIVES training labels remain unused.
 - **Transfer statements** cite only the paired contrasts in §5, never the AC4 deliverable. Dice contrasts stay exploratory.
 - **NI on FIVES** is not pre-registered. Any NI reading is exploratory unless this spec is amended before the first FIVES prediction.
+
+## 8. Amendment A3 (2026-11-28)
+
+**Timing.** Written after the HRF C1/C2 analysis (`C1_C2_REPORT.md`), `fives-check`, and the bench on 5 *unlabelled* training images. It precedes every FIVES **test**-image prediction and every FIVES label read: no file under `Ground truth/` has been opened. The confirmatory additions were recommended independently by the C1/C2 critic.
+
+**Layout (§0): as expected.**
+- One wrapper folder, `FIVES A Fundus Image Dataset for AI-based Vessel Segmentation/`.
+- `Quality Assessment.xlsx` and `Thumbs.db` are ignored.
+- train has 600 images (150 per category); test has 200 (50 per category).
+- The archive md5 matched `789c80dd…`.
+
+**FOV rule (§4.2): PASS** (`fives_check.json`).
+- The first 20 training images by index (all category A): fraction 0.756–0.758, D 2008–2012 px, bbox ratio 1.000–1.001.
+- Non-binding extra check, 5 training images each from D, G and N: fraction 0.755–0.778, D 2006–2037, ratio 1.00.
+- The cut-off of 15 is kept. s ≈ 1.62.
+
+**New confirmatory Dice tests.** Their hypotheses come from the HRF verdicts. Both use subset S, the paired CIs of §5, and each run's HRF-validation threshold.
+
+| Claim | Rule | p for Holm |
+|---|---|---|
+| **w16 harm replicates** (HRF C1: HARMFUL) | HARM REPLICATED iff both CI highs < 0 | two-sided replicate-t |
+| **b12 non-inferiority replicates** (HRF C2: NON-INFERIOR) | NON-INFERIOR iff both CI lows > −1.0 pp | one-sided replicate-t, H0: Δ ≤ −1 pp |
+
+**Multiplicity (supersedes the two-member Holm family in §5).**
+- The FIVES confirmatory family has four claims: {AP w16, AP b12, Dice-harm w16, Dice-NI b12}.
+- A claim is confirmed externally only if its rule holds **and** its Holm-adjusted p ≤ 0.05 within this family.
+- Dice at t = 0.5, AUC and clDice stay exploratory.
+
+**Implementation.** `eval_external.py` `fives-analyze` (`dice_decision`, `ni_p_one_sided`, `holm_confirmatory`) is unit-tested and committed before `fives-run`.
+
+**Measured cost (bench, `fives_bench.json`):**
+
+| Item | Time |
+|---|---|
+| Contrasts | 1.13 GPU-h |
+| Deliverable | 1.07 GPU-h |
+| Native-resolution diagnostic | 0.14 GPU-h |
+| **Total GPU** | **2.35 GPU-h** |
+| Per-image scoring | about 1.8 CPU-h, run sequentially in the same loop |
+
+Expected wall-clock time is 3.5–4 h. Peak GPU memory is 2.7 GB with all 16 models resident.

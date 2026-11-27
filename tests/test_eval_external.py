@@ -109,3 +109,16 @@ def test_deliverable_write_once_guard(tmp_path):
     output.write_text("already scored")
     with pytest.raises(SystemExit, match="write-once"):
         E.write_once_guard(output)
+
+
+def test_a3_dice_decisions_and_ni_p():
+    harm = {"ci95_crossed_bootstrap": [-0.09, -0.03], "ci95_replicate_t": [-0.10, -0.002]}
+    mixed = {"ci95_crossed_bootstrap": [-0.09, 0.01], "ci95_replicate_t": [-0.10, -0.002]}
+    assert E.dice_decision(harm, "w16") == "HARM REPLICATED"
+    assert E.dice_decision(mixed, "w16") == "NOT REPLICATED"
+    ni = {"ci95_crossed_bootstrap": [-0.002, 0.002], "ci95_replicate_t": [-0.004, 0.003]}
+    far = {"ci95_crossed_bootstrap": [-0.002, 0.002], "ci95_replicate_t": [-0.012, 0.003]}
+    assert E.dice_decision(ni, "b12") == "NON-INFERIOR"
+    assert E.dice_decision(far, "b12") == "NOT SHOWN"
+    assert E.ni_p_one_sided([0.0004, 0.001, -0.0007]) < 0.01
+    assert E.ni_p_one_sided([-0.02, -0.015, -0.011]) > 0.5

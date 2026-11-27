@@ -158,3 +158,14 @@ This **concurs** with §1.
 | L4 | AC2 does not say how per-image results are aggregated | **V.** AC2 says "Dice ≥ 0.80 and full-pixel AUC ≥ 0.975" without saying whether metrics are averaged per image or pooled over pixels. LWNet's convention is UNVERIFIED: the primary sources could not be fetched this session (proxy block). | Fixed before the deliverable is scored. **Primary:** the mean over the 30 test images of per-image Dice and per-image full-FOV AUC, consistent with every run record. **Also reported:** pooled Dice and pooled full-FOV AUC. If the two disagree on pass/fail, AC2 is reported as AGGREGATION-DEPENDENT. The LWNet comparison is stated as approximate. | Pre-registered definition |
 
 **Effect on the decision.** None. The study design and the C1/C2 rules are unchanged. Item 1 closes a selection loophole in the conditional post-AC2 path. Items 2 and 3 confirm existing procedures and add reporting rules.
+
+## 10. Amendment A3 — FIVES confirmatory family (2026-11-28, before any FIVES test prediction)
+
+Recorded in `FIVES_SPEC.md` §8. On FIVES, two confirmatory Dice tests are added: replication of the HRF w16 harm and of the b12 non-inferiority. One Holm family of four claims (2 AP + 2 Dice) replaces the two-member AP family.
+
+**Results that motivated it** (`C1_C2_REPORT.md`):
+- C1 (w16): HARMFUL, −6.22 pp;
+- C2 (b12): NOT SUPPORTED / NON-INFERIOR, +0.02 pp;
+- AC2: PASS. The deliverable is IN, by the validation tie rule.
+
+**C3** (its trigger is met) is deferred as optional. It informs no AC or deliverable choice, and the C1/C2 critic concurred.

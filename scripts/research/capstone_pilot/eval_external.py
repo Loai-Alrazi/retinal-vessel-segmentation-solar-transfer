@@ -397,6 +397,21 @@ def ap_decision(stats, n):
     return "CONFIRMED" if stats["delta_mean"] > 0 and min(lows) > 0 and stats["reps_positive"] >= int(np.ceil(0.8 * n)) else "NOT CONFIRMED"
 
 
+def dice_decision(stats, budget):
+    """FIVES_SPEC §8 (A3): confirmatory Dice replication of the HRF verdicts — w16 harm, b12 non-inferiority (1 pp)."""
+    lows = [stats["ci95_crossed_bootstrap"][0], stats["ci95_replicate_t"][0]]
+    highs = [stats["ci95_crossed_bootstrap"][1], stats["ci95_replicate_t"][1]]
+    if budget == "w16":
+        return "HARM REPLICATED" if max(highs) < 0 else "NOT REPLICATED"
+    return "NON-INFERIOR" if min(lows) > -0.01 else "NOT SHOWN"
+
+
+def ni_p_one_sided(per_rep, margin=0.01):
+    """Replicate-t p-value for H0: delta <= -margin."""
+    from scipy import stats as scipy_stats
+    return float(scipy_stats.ttest_1samp(np.asarray(per_rep, float) + margin, 0, alternative="greater").pvalue)
+
+
 def holm_adjust(pvalues):
     """Return monotone Holm-adjusted p-values keyed like the input."""
     ordered, out, running = sorted(pvalues.items(), key=lambda x: x[1]), {}, 0.0
@@ -440,15 +455,22 @@ def cmd_fives_analyze():
             paired = P.paired_stats(delta, paired_rng)
             paired["p_ttest_replicates"] = float(scipy_stats.ttest_1samp(delta.mean(axis=1), 0).pvalue)
             if metric == "ap":
-                paired["decision"] = ap_decision(paired, nrep); pvalues[budget] = paired["p_ttest_replicates"]
+                paired["decision"] = ap_decision(paired, nrep); pvalues[f"ap_{budget}"] = paired["p_ttest_replicates"]
+            elif metric == "dice":  # A3: confirmatory; p for Holm is two-sided (harm) or one-sided NI (b12)
+                paired["decision"] = dice_decision(paired, budget)
+                if budget == "b12":
+                    paired["p_ni_one_sided"] = ni_p_one_sided(delta.mean(axis=1))
+                pvalues[f"dice_{budget}"] = paired["p_ni_one_sided"] if budget == "b12" else paired["p_ttest_replicates"]
             else:
                 paired["label"] = "exploratory"
             result[metric] = paired
         contrasts[budget] = result
-    adjusted = holm_adjust(pvalues)
-    for budget in contrasts:
-        contrasts[budget]["ap"]["p_holm"] = adjusted[budget]
-        contrasts[budget]["ap"]["holm_significant_0.05"] = adjusted[budget] <= 0.05
+    adjusted = holm_adjust(pvalues)  # one family of four confirmatory claims (FIVES_SPEC §8)
+    passing = {"CONFIRMED", "HARM REPLICATED", "NON-INFERIOR"}
+    for key, p_holm in adjusted.items():
+        metric, budget = key.split("_")
+        claim = contrasts[budget][metric]
+        claim["p_holm"], claim["confirmed_familywise"] = p_holm, claim["decision"] in passing and p_holm <= 0.05
     rng = np.random.default_rng([60000])
     def block(model):
         groups = {"overall": [s for s, row in rows.items() if model in row["models"]]}
@@ -457,7 +479,7 @@ def cmd_fives_analyze():
         return {group: {metric: _bootstrap([rows[s]["models"][model][metric] for s in stems], rng)
                         for metric in ("dice", "auc_full", "ap", "cldice")} for group, stems in groups.items() if stems}
     _write(P.OUT / "fives_summary.json", {"status": "COMPLETE", "contrasts": contrasts,
-          "holm_ap": {"p_raw": pvalues, "p_holm": adjusted, "alpha": 0.05}, "ac4": block("deliverable"),
+          "holm_confirmatory": {"family": sorted(pvalues), "p_raw": pvalues, "p_holm": adjusted, "alpha": 0.05}, "ac4": block("deliverable"),
           "diagnostic_native": {"label": "DIAGNOSTIC ONLY", "results": block("diagnostic_native")}})
 
 
