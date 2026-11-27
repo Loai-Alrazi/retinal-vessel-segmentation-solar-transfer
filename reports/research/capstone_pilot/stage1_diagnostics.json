@@ -1,0 +1,515 @@
+{
+ "checks": {
+  "IN_r0": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOL_r0": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOLF_r0": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "pairing_r0": {
+   "SOL_IN_decoder_equal": true,
+   "SOLF_decoder_differs_by_design": true,
+   "SOL_SOLF_encoder_equal": true,
+   "plan_hash_equal_all_arms": true,
+   "config_equal_all_arms": true
+  },
+  "IN_r1": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOL_r1": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOLF_r1": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "pairing_r1": {
+   "SOL_IN_decoder_equal": true,
+   "SOLF_decoder_differs_by_design": true,
+   "SOL_SOLF_encoder_equal": true,
+   "plan_hash_equal_all_arms": true,
+   "config_equal_all_arms": true
+  },
+  "IN_r2": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOL_r2": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOLF_r2": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "pairing_r2": {
+   "SOL_IN_decoder_equal": true,
+   "SOLF_decoder_differs_by_design": true,
+   "SOL_SOLF_encoder_equal": true,
+   "plan_hash_equal_all_arms": true,
+   "config_equal_all_arms": true
+  },
+  "IN_r3": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOL_r3": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOLF_r3": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "pairing_r3": {
+   "SOL_IN_decoder_equal": true,
+   "SOLF_decoder_differs_by_design": true,
+   "SOL_SOLF_encoder_equal": true,
+   "plan_hash_equal_all_arms": true,
+   "config_equal_all_arms": true
+  },
+  "IN_r4": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOL_r4": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "SOLF_r4": {
+   "train_stems_match": true,
+   "plan_hash_recomputed_match": true,
+   "encoder_hash_recomputed_match": true,
+   "decoder_hash_recomputed_match": true,
+   "test_stems_match": true,
+   "nonfinite_logged": 0
+  },
+  "pairing_r4": {
+   "SOL_IN_decoder_equal": true,
+   "SOLF_decoder_differs_by_design": true,
+   "SOL_SOLF_encoder_equal": true,
+   "plan_hash_equal_all_arms": true,
+   "config_equal_all_arms": true
+  },
+  "IN_encoder_constant_across_reps": true,
+  "SOL_encoder_distinct_across_reps": true,
+  "decoder_distinct_across_reps": true,
+  "all_pass": true
+ },
+ "runs": [
+  {
+   "run": "IN_b1_r0",
+   "train_stem": "04_g",
+   "threshold": 0.65,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8068,
+   "val_t05_final": 0.8006,
+   "dice": 0.7985,
+   "auc": 0.9646,
+   "ap": 0.8716,
+   "cldice": 0.805,
+   "train_s": 309.9,
+   "eval_s": 72.9,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.7832
+  },
+  {
+   "run": "SOL_b1_r0",
+   "train_stem": "04_g",
+   "threshold": 0.7,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8089,
+   "val_t05_final": 0.7955,
+   "dice": 0.7955,
+   "auc": 0.9697,
+   "ap": 0.8781,
+   "cldice": 0.7996,
+   "train_s": 311.8,
+   "eval_s": 54.7,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.7938
+  },
+  {
+   "run": "SOLF_b1_r0",
+   "train_stem": "04_g",
+   "threshold": 0.5,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8106,
+   "val_t05_final": 0.8106,
+   "dice": 0.7973,
+   "auc": 0.9784,
+   "ap": 0.8824,
+   "cldice": 0.7979,
+   "train_s": 312.6,
+   "eval_s": 53.4,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.288
+  },
+  {
+   "run": "IN_b1_r1",
+   "train_stem": "04_dr",
+   "threshold": 0.25,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8101,
+   "val_t05_final": 0.8077,
+   "dice": 0.7978,
+   "auc": 0.9524,
+   "ap": 0.8635,
+   "cldice": 0.8072,
+   "train_s": 310.0,
+   "eval_s": 56.0,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.3939
+  },
+  {
+   "run": "SOL_b1_r1",
+   "train_stem": "04_dr",
+   "threshold": 0.45,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8151,
+   "val_t05_final": 0.8149,
+   "dice": 0.8039,
+   "auc": 0.9761,
+   "ap": 0.8871,
+   "cldice": 0.8126,
+   "train_s": 313.0,
+   "eval_s": 58.8,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.457
+  },
+  {
+   "run": "SOLF_b1_r1",
+   "train_stem": "04_dr",
+   "threshold": 0.25,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8166,
+   "val_t05_final": 0.8136,
+   "dice": 0.806,
+   "auc": 0.9817,
+   "ap": 0.8922,
+   "cldice": 0.8106,
+   "train_s": 315.3,
+   "eval_s": 54.9,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.3285
+  },
+  {
+   "run": "IN_b1_r2",
+   "train_stem": "04_g",
+   "threshold": 0.65,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8104,
+   "val_t05_final": 0.8072,
+   "dice": 0.7997,
+   "auc": 0.9627,
+   "ap": 0.8731,
+   "cldice": 0.8023,
+   "train_s": 313.3,
+   "eval_s": 59.4,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.6004
+  },
+  {
+   "run": "SOL_b1_r2",
+   "train_stem": "04_g",
+   "threshold": 0.65,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8105,
+   "val_t05_final": 0.8025,
+   "dice": 0.8006,
+   "auc": 0.9732,
+   "ap": 0.8801,
+   "cldice": 0.8055,
+   "train_s": 318.4,
+   "eval_s": 67.9,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.6433
+  },
+  {
+   "run": "SOLF_b1_r2",
+   "train_stem": "04_g",
+   "threshold": 0.5,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8105,
+   "val_t05_final": 0.8105,
+   "dice": 0.7992,
+   "auc": 0.9792,
+   "ap": 0.882,
+   "cldice": 0.7972,
+   "train_s": 321.2,
+   "eval_s": 66.6,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.3206
+  },
+  {
+   "run": "IN_b1_r3",
+   "train_stem": "01_dr",
+   "threshold": 0.2,
+   "threshold_at_grid_edge": true,
+   "val_best_final": 0.7914,
+   "val_t05_final": 0.7766,
+   "dice": 0.7723,
+   "auc": 0.9428,
+   "ap": 0.8353,
+   "cldice": 0.7711,
+   "train_s": 322.9,
+   "eval_s": 68.8,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.4661
+  },
+  {
+   "run": "SOL_b1_r3",
+   "train_stem": "01_dr",
+   "threshold": 0.4,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.7863,
+   "val_t05_final": 0.7835,
+   "dice": 0.7767,
+   "auc": 0.9598,
+   "ap": 0.8423,
+   "cldice": 0.7632,
+   "train_s": 320.7,
+   "eval_s": 60.4,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.5428
+  },
+  {
+   "run": "SOLF_b1_r3",
+   "train_stem": "01_dr",
+   "threshold": 0.2,
+   "threshold_at_grid_edge": true,
+   "val_best_final": 0.7712,
+   "val_t05_final": 0.7652,
+   "dice": 0.7461,
+   "auc": 0.9649,
+   "ap": 0.8009,
+   "cldice": 0.724,
+   "train_s": 315.7,
+   "eval_s": 59.4,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.3764
+  },
+  {
+   "run": "IN_b1_r4",
+   "train_stem": "01_h",
+   "threshold": 0.85,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8052,
+   "val_t05_final": 0.7935,
+   "dice": 0.7961,
+   "auc": 0.9729,
+   "ap": 0.8601,
+   "cldice": 0.8002,
+   "train_s": 562.3,
+   "eval_s": 102.3,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.416
+  },
+  {
+   "run": "SOL_b1_r4",
+   "train_stem": "01_h",
+   "threshold": 0.8,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.8041,
+   "val_t05_final": 0.7882,
+   "dice": 0.7959,
+   "auc": 0.9716,
+   "ap": 0.8694,
+   "cldice": 0.8035,
+   "train_s": 520.6,
+   "eval_s": 118.5,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.4585
+  },
+  {
+   "run": "SOLF_b1_r4",
+   "train_stem": "01_h",
+   "threshold": 0.7,
+   "threshold_at_grid_edge": false,
+   "val_best_final": 0.797,
+   "val_t05_final": 0.7943,
+   "dice": 0.7944,
+   "auc": 0.9786,
+   "ap": 0.8688,
+   "cldice": 0.8076,
+   "train_s": 567.6,
+   "eval_s": 157.2,
+   "peak_alloc_GB": 4.54,
+   "final_logged_loss": 0.2536
+  }
+ ],
+ "per_category": {
+  "SOL-IN_dr": {
+   "dice": -0.0047,
+   "auc": 0.0117,
+   "ap": 0.0087,
+   "cldice": -0.0029
+  },
+  "SOL-IN_g": {
+   "dice": 0.0014,
+   "auc": 0.0089,
+   "ap": 0.0102,
+   "cldice": 0.0019
+  },
+  "SOL-IN_h": {
+   "dice": 0.0083,
+   "auc": 0.0124,
+   "ap": 0.0132,
+   "cldice": 0.0
+  },
+  "SOL-IN_images_with_positive_mean_dDice": "22/30",
+  "SOLF-IN_dr": {
+   "dice": -0.0138,
+   "auc": 0.0178,
+   "ap": -0.0023,
+   "cldice": -0.012
+  },
+  "SOLF-IN_g": {
+   "dice": -0.0037,
+   "auc": 0.0163,
+   "ap": 0.0044,
+   "cldice": -0.0061
+  },
+  "SOLF-IN_h": {
+   "dice": 0.0046,
+   "auc": 0.0184,
+   "ap": 0.0115,
+   "cldice": -0.011
+  },
+  "SOLF-IN_images_with_positive_mean_dDice": "11/30"
+ },
+ "curves": {
+  "IN": {
+   "updates": [
+    200,
+    400,
+    600,
+    800
+   ],
+   "val_dice_best_mean": [
+    0.7982,
+    0.8017,
+    0.8047,
+    0.8048
+   ],
+   "val_dice_best_sd": [
+    0.0105,
+    0.011,
+    0.0092,
+    0.0078
+   ]
+  },
+  "SOL": {
+   "updates": [
+    200,
+    400,
+    600,
+    800
+   ],
+   "val_dice_best_mean": [
+    0.7918,
+    0.7989,
+    0.8027,
+    0.805
+   ],
+   "val_dice_best_sd": [
+    0.013,
+    0.0098,
+    0.012,
+    0.0112
+   ]
+  },
+  "SOLF": {
+   "updates": [
+    200,
+    400,
+    600,
+    800
+   ],
+   "val_dice_best_mean": [
+    0.7924,
+    0.7985,
+    0.8002,
+    0.8012
+   ],
+   "val_dice_best_sd": [
+    0.014,
+    0.0184,
+    0.0203,
+    0.0182
+   ]
+  }
+ },
+ "compute": {
+  "runs": 15,
+  "train_h": 1.51,
+  "eval_h": 0.31,
+  "total_gpu_h": 1.82,
+  "median_run_min": 6.4,
+  "peak_alloc_GB_max": 4.54
+ }
+}

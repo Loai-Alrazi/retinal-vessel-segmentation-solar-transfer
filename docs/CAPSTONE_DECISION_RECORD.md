@@ -1,0 +1,130 @@
+# DR-001 — Capstone Project Selection
+
+**Date:** 2026-11-27.
+
+**Status:** DECIDED by the lead. GPU work waits for owner approval.
+
+**How this record was written:**
+- §1–§6 were written **before** the independent critic's output was read, so the critic could not anchor them.
+- §7 records how each critic and fact-check finding was resolved.
+
+**Evidence base:** `docs/CAPSTONE_DECISION_MEMO.md` and `reports/research/capstone_pilot/STAGE1_REPORT.md`.
+
+**Labels:** V/M = verified or measured. E = estimate. H = hypothesis.
+
+## 1. Decision
+
+The capstone is **retinal vessel segmentation**, framed as a controlled study:
+
+> **How much annotation does native-resolution retinal vessel segmentation need, and does pretraining on a different curvilinear domain (solar filaments) reduce it?**
+
+**ARCADE is not pursued.** No further pilot is needed to make this selection.
+
+## 2. Why: comparison on the decision criteria
+
+| Criterion | Retina (HRF and others) | ARCADE |
+|---|---|---|
+| Feasibility with our stack | **M.** It runs end to end at native HRF resolution with unmodified `src/` code (model builder, sliding-window Hann predictor, losses). Test Dice is 0.793 after one training image and about 5 min of training. Peak memory is 4.5 GB, so it fits the 6 GB GPU. | **Not measured.** It needs a 25-class head, COCO polygon export and a scorer harness. |
+| Reuse of trained checkpoints | **M.** The solar encoder is non-inferior on Dice (CI low −0.29 pp) and gives AP +1.07 pp in 5/5 replicates (exploratory). The full solar checkpoint, decoder included, gives nothing (SOLF). | **H.** Untested. A priori less plausible because of the label-scope conflict in the next row. |
+| Label definition | **V.** Binary vessel masks with FOV masks; a generic curvilinear target. | **V.** Only named SYNTAX segments are labelled. Visible side branches, the catheter and sternal wires are unlabelled, which conflicts with any generic curvilinear prior. |
+| Evaluation reliability | **V.** Standard pixel metrics, computed by our own audited code. | **V, from code.** The official scorer is order-dependent and zeroes every class of an image for one wrong class. Running it needs owner approval. |
+| Remaining engineering | **E.** 3–5 days. Data, metrics and inference already exist in `pilot_hrf.py`. | **E.** 6–9 days. |
+| Remaining training | **E.** About 2.3 GPU-h required, plus about 1.1 optional (§5). | **E.** Several GPU-h; not benchmarked. |
+| Open-source baselines | **V.** LWNet (MIT) and FR-UNet (MIT) exist, so the benchmark is saturated and we cannot claim state of the art. | **V.** No public ARCADE-trained weights exist; one unlicensed 0★ repo. |
+| Originality headroom | Medium. The transfer study's source domain is new (to be confirmed in §7). | Higher on the task. The scorer audit is new, but it is an evaluation contribution, not a model contribution. |
+
+**Retina dominates** on:
+- measured feasibility;
+- cost;
+- reuse;
+- evaluation reliability.
+
+ARCADE's one advantage is novelty headroom. It costs more engineering, an unverified transfer and an unreliable official metric.
+
+## 3. Decision value of another pilot (Stage 2-LS)
+
+| Question | Verdict | Why |
+|---|---|---|
+| Does it change the project selection? | **No, so it is not run as a pilot.** | A positive result strengthens the retina contribution. A negative result leaves retina preferred on the measured criteria in §2. Neither outcome makes ARCADE the better choice. |
+| Does the deliverable need it? | **Yes.** | It is the first point on the label-efficiency curve that the chosen capstone needs anyway. It is therefore redesignated **C1**, the first capstone experiment (§5), and it still needs owner approval. |
+
+Stage 2 at 12 images is treated the same way: it was no-go as a pilot, but it is needed as **C2**. The full-budget model and the right end of the curve come from it.
+
+## 4. Original contribution (measurable)
+
+**A pre-registered, controlled transfer study across label budgets.** For each budget, the same matched-decoder, paired-seed protocol compares an ImageNet encoder with a solar-filament encoder.
+
+**Budgets:**
+- a sub-image window;
+- 1 image (Stage 1, done);
+- 12 images.
+
+**Reported for each:**
+- test Dice, clDice and AP with CIs;
+- recall stratified by vessel width;
+- an external test on a second dataset, with no retraining.
+
+**Novel element.** This was narrowed after the §7 fact-check. The novel element is the **solar-filament source domain** (a real, non-medical curvilinear domain), tested against ImageNet under a matched-decoder protocol. No prior work with this source was found (UNVERIFIED, since absence cannot be proven). The label-budget curve is context, not the claim: ESRVS, YoloCurvSeg and Lahiri 2018 already study label efficiency.
+
+The pre-registered rule makes the study valid **whichever way it comes out**. The capstone's value does not depend on transfer helping.
+
+## 5. Scope and expected training
+
+The configuration is fixed as in Stage 1 unless stated. Every run saves its weights.
+
+| ID | Experiment | Runs | GPU-h (E, from measured 6.4 / 11.7 min per run) | Status |
+|---|---|---|---|---|
+| C1 | IN vs SOL, 1/16-image labelled window, 5 replicates, training images drawn without replacement. Threshold grid 0.05–0.95 in steps of 0.025. Primary metric Dice, with the same rule as Stage 1. Pre-registered secondary: AP. Sensitivity: test Dice at each arm's oracle threshold. | 10 | ≈ 1.1 | Needs approval |
+| C2 | IN vs SOL, 12 images, 3 replicates. Gives the final model and the end of the curve. | 6 | ≈ 1.2 | Needs approval |
+| C3 | Optional quarter-image budget. Only if C1 and budget 1 disagree in direction. | 10 | ≈ 1.1 | Conditional |
+| Z | Zero-shot: solar ensemble and Frangi on HRF. Inference only. | — | ≈ 0.25 | Optional |
+
+**Deliverable system:**
+- the best C2 model with flip4 TTA;
+- an inference CLI that produces a vessel map, an overlay and metrics;
+- a small demo;
+- an external-dataset evaluation;
+- a report.
+
+## 6. Acceptance criteria
+
+| ID | Criterion |
+|---|---|
+| AC1 | Every reported number can be regenerated from the JSON records (seeds, hashes, script sha). Checkpoint sha256 values are unchanged. |
+| AC2 | The full-budget model on HRF 06–15 (native resolution, FOV mask) reaches **Dice ≥ 0.80 and full-pixel AUC ≥ 0.975**, i.e. within about 1 pp of LWNet's 0.8103 / 0.9825. We do not claim state of the art. |
+| AC3 | Transfer is tested at at least 3 budgets with the pre-registered rule, and the verdict is stated even if it is null. |
+| AC4 | An external test on a second dataset, with no retraining, is reported. |
+| AC5 | One command runs inference on a fundus image on the 6 GB GPU. A demo shows the overlay. |
+| AC6 | Limitations, data licences and all deviations from pre-registration are documented. |
+
+## 7. Critic and fact-check resolution
+
+**Critic: Codex CLI 0.166.0, read-only.** It received the evidence files but not this record. Output: `scratchpad/codex_critic_out.md`, a session file whose content is summarized here.
+
+**Its independent recommendation was A (retina).** The reasons it gave:
+- lowest execution risk;
+- the only demonstrated reuse of the solar checkpoints;
+- ARCADE's originality is conditional on unmeasured scorer impact.
+
+This **concurs** with §1.
+
+| # | Critic finding | Rating | Lead resolution | Impact |
+|---|---|---|---|---|
+| 1 | **C1 *could* change the choice.** A null would remove retina's strongest novelty claim, making ARCADE's scorer audit possibly preferable. | consequential | **Modify.** A null C1 weakens the *transfer* claim, but switching would cost +2–4 dev-days (E), an unmeasured pipeline and an unreliable official metric. Those are the criteria the owner prioritized, and they stay unchanged whatever C1 shows. Under a null, the contribution shifts to: the label-efficiency curve, plus a pre-registered negative transfer result, plus the ranking-versus-operating-point analysis. Whether that is "original enough" against ARCADE's novelty is a **value judgment for the owner**, flagged in the handoff. C1 still runs first because it is the cheapest, most informative step. | No change to the selection. Explicit fallback framing. |
+| 2 | **Unstable operating point.** The threshold comes from 3 validation images on a coarse grid, with edge hits. | consequential | **Accept.** It adds variance to both arms without biasing either. For C1 and C2: a 0.05–0.95 grid with step 0.025. Report test Dice at each arm's oracle threshold as a *sensitivity analysis* (not the decision), plus AP. Saved weights allow re-thresholding. | Code-only change; no cost. |
+| 3 | **Recipe-specific null.** One shared LR, normalization and schedule. | consequential | **Modify.** Claims are scoped to "under a shared recipe"; the Stage 1 wording is now fixed. No per-arm LR sweep: it would multiply cost and cannot change the selection. A shared recipe is the standard way to compare initializations. Recorded as a limitation. | Wording. |
+| 4 | **Weak replication.** 4 distinct images; fold, seed and image confounded. | consequential | **Accept.** C1 already draws training images without replacement. The fold–seed–image bundle stays as one random replicate effect, with the arms paired within each replicate. The "powered" claim is scoped to the sampling recipe. | Wording. C1 design kept. |
+| 5 | **AP is exploratory** (8 uncorrected contrasts, sign test p = 0.0625). | consequential | **Already stated.** Pre-register AP as the *primary secondary* metric for C1/C2, so it is no longer one of eight. | Pre-registration. |
+| 6 | **AP subsample spatially correlated.** | minor | **Reject further action.** The CIs resample images, not pixels, so pixel correlation affects only per-image estimation noise. | Limitation only. |
+
+**Fact-check: researcher subagent, primary sources.** Items are VERIFIED unless marked otherwise.
+
+| Finding | Source | Lead resolution |
+|---|---|---|
+| **HRF, same test set (06–15).** LWNet Dice 0.8103 / AUC 0.9825. Genetic U-Net F1 0.8179. Laibacher U-Net F1 0.788. LWNet validates on 3 of 01–05, chosen by `int(0.8·15)`; we validate on all of 05. | Sci Rep 2022 (PMC9007957); arXiv 2010.15560; arXiv 1909.03856 | **AC2 set:** the full-budget model must reach Dice ≥ 0.80 and full-pixel AUC ≥ 0.975, within about 1 pp of LWNet. The 1-image IN baseline (0.793) is already 1.7 pp below LWNet. |
+| **Label-efficient vessel segmentation already exists:** ESRVS (2026, one image), YoloCurvSeg (2023, one noisy skeleton), Lahiri 2018 (patches). | arXiv 2607.24453, 2212.05566, 1809.01348 | **The label-efficiency curve is not novel by itself.** It becomes the context of the study, not its claim (§4 revised below). |
+| **Synthetic or fractal curvilinear pretraining already exists:** FreeCOS (ICCV 2023), YoloCurvSeg. **No solar or astronomical source was found** (UNVERIFIED, since absence cannot be proven). | arXiv 2307.07245, 2212.05566 | The novel element narrows to **a real, non-medical curvilinear domain (solar filaments) as the pretraining source, tested against ImageNet under a matched-decoder protocol**. FreeCOS and YoloCurvSeg are cited as related work. A synthetic-pretraining arm is *not* added (engineering cost; it does not affect the selection). |
+| **FIVES:** 800 images at 2048², CC BY 4.0, a single 1.76 GB archive. | PMC9352679; figshare 19688169 | Over the 1 GB limit, so it needs owner approval for AC4. The fallbacks are CHASE_DB1 or the DRIVE training labels. |
+| **ARCADE challenge:** the reported team scores are mean F1 0.44 (Medipixel) and 0.43 (YOLO-Angio, 3rd). No official ranking or summary paper was found (UNVERIFIED). | arXiv 2311.10306, 2310.15898 | This confirms ARCADE has a low ceiling and is hard to demonstrate. It **supports** §1. |
+
+**Effect on the decision.** The selection is unchanged. The contribution claim is narrowed, which makes critic item 1 more pressing: if the solar transfer is null on both C1 and C2, the novel content reduces to a pre-registered negative result for a new source domain. That value judgment remains with the owner.
