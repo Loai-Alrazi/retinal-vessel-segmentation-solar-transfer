@@ -190,7 +190,7 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 
 ### 11.4 Architecture — independent capstone repository, extracted with history
 **Evidence (M).**
-- The capstone imports 5 frozen `src/` modules (≈700 lines, owner-authored). No solar code imports capstone code.
+- The capstone imports 5 frozen `src/` modules (611 lines, owner-authored). No solar code imports capstone code.
 - Run records bind code by `script_sha`/`eval_sha` = sha256 of the file bytes.
 - Pre-registration timing is evidenced by commit dates and order.
 - The owner's `.gitignore` and the `Projects_and_Homeworks/Retinal_Vessel_AI_Diagnostic_System/` folder show a separate project was intended.
@@ -203,16 +203,16 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 | Feature branch in this repo (session-3 proposal) | Rejected | Same repo identity and README. The proposed reset of the solar branch to `6f50130` would also remove the solar research of `dcb8028` from it |
 | Full-history copy plus a cleanup commit (critic) | Rejected | Copies the root-commit credential into a repo meant to be shared. Removing it rewrites every hash from the root, which forfeits that option's only advantage |
 | New repo with fresh history | Rejected | Loses the commit-order evidence of pre-registration |
-| Shared installable package | Rejected | Over-engineering for 700 frozen lines; changes import paths, so script bytes and `script_sha` |
+| Shared installable package | Rejected | Over-engineering for 611 frozen lines; changes import paths, so script bytes and `script_sha` |
 | **History-preserving extraction**: `git filter-repo` on a clone, path allow-list, layout unchanged | **Chosen** | Own identity; commit dates and order kept; byte-exact scripts keep `script_sha` valid; every commit keeps its `src/` closure; the credential is excluded; the source repo is untouched and stays the hash-level anchor |
 
 - **Location:** `Projects_and_Homeworks/Retinal_Vessel_AI_Diagnostic_System/` (the owner's existing files there are left untouched).
-- **Allow-list (byte-exact, frozen, no refactoring):** the 5 `src/` modules; `scripts/research/capstone_pilot/`; `scripts/capstone/`; `tests/test_{eval_external,predict_vessels,model_and_loss}.py`; `pytest.ini`; `reports/research/capstone_pilot/`; `docs/CAPSTONE_*`; `docs/RESEARCH_WORKFLOW.md`; `docs/handoffs/`; `docs/archive/PROJECT_HANDOFF_RETINAL_VESSEL_AI.md`. The rehearsal (2026-11-28) produced 64 files with identical blobs and 13 commits.
+- **Allow-list (byte-exact, frozen, no refactoring):** the 5 `src/` modules; `scripts/research/capstone_pilot/`; `scripts/capstone/`; `tests/test_{eval_external,predict_vessels,model_and_loss,artifacts,fives_tables}.py`; `pytest.ini`; `reports/research/capstone_pilot/`; `docs/CAPSTONE_*`; `docs/RESEARCH_WORKFLOW.md`; `docs/handoffs/`; `docs/archive/PROJECT_HANDOFF_RETINAL_VESSEL_AI.md`. The rehearsal (2026-11-28) produced 64 files with identical blobs and 13 commits.
 - **New in the capstone repo:** README, capstone-only `requirements.txt`, `CLAUDE.md`, `.gitignore`, `PROVENANCE.md` (old→new commit map, source repo path, extraction commands), `ARTIFACTS.md` plus a hash-verification script, the final report and the demo.
 - **Local assets (git-ignored), copied and sha-verified, never moved:**
   - `models/best_model_densenet_fold{0-4}.pth` (5 × 164 MB);
   - `data/external/{hrf,fives}`;
-  - `data/interim/capstone_pilot` (18 weight files, 881 MB).
+  - `data/interim/capstone_pilot` (16 run weight files, 881 MB).
 - **Timing:** once, after the FIVES results and `FIVES_REPORT.md` are committed here.
 - **Solar repo:** no branch reset; all history and the solar research are kept. An optional end-state commit, removing capstone-only paths from its HEAD with a pointer to the new repo, needs owner approval because it deletes tracked files.
 
@@ -220,7 +220,7 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 1. Every allow-listed blob equals the source commit's.
 2. A secret scan of the full new history finds no credential.
 3. The test suite passes.
-4. `c1c2_tables.py` and `fives-analyze` regenerate their outputs byte-exact; `analyze` does too, with the full-audit assets present.
+4. `c1c2_tables.py`, `fives_tables.py` and `fives-analyze` regenerate their committed outputs, and so does `analyze` with the full-audit assets present: `git status` stays clean afterwards. Line endings are normalized by git; Python on Windows writes CRLF. The capstone repo's `.gitattributes` sets `*.py -text`, so scripts check out byte-exact while outputs stay EOL-normalized.
 5. Every `script_sha`/`eval_sha` in the records matches a committed version of its script in the new history.
 6. The CLI on HRF 06_h reproduces Dice 0.884916369.
 7. A clean clone, with assets placed per `ARTIFACTS.md`, passes hash verification and the tests, and runs the CLI.
@@ -234,10 +234,10 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 |---|---|---|
 | **M1** | FIVES: run → `fives-analyze` → `FIVES_REPORT.md` → 1 critic round → commit | `status: COMPLETE` (200 deliverable images, 100 paired images × 16 runs); the 4 confirmatory verdicts verbatim with Holm; AC4 overall and per category with CIs; no transfer claim from AC4 |
 | **M2** | Repository extraction (§11.4) | All 8 migration tests pass |
-| **M3** | AC5 demo | HRF 06_h (done); FIVES test images chosen by rule, not by eye: the deliverable's median- and minimum-Dice image of the 200; timing and peak memory recorded |
+| **M3** | AC5 demo | Demo images chosen by rule, not by eye: the deliverable's lower-median- and minimum-Dice test image on HRF (`12_g`, `09_dr`; from `deliverable_hrf.json`) and on FIVES (from `fives_tables.md`). They are run after `fives-run`, to avoid GPU contention. HRF 06_h, the best of 30, serves only as the AC5 equality check (done). Timing and peak memory are recorded |
 | **M4** | `CAPSTONE_REPORT.md` → 1 critic round | AC1–AC6 table with evidence paths; figures: training-label curve (Dice and AP; descriptive, confounds stated), Δ by budget with CIs on HRF and FIVES, AC4 per category, demo overlays; licences; deviations from pre-registration; environment (package, CUDA, GPU) and measured inference resources |
 | **M5** | README, `requirements.txt`, `CLAUDE.md`, `PROVENANCE.md`, `ARTIFACTS.md` | From the README alone, a fresh reader can install, obtain the data and weights, verify their hashes, regenerate every table and run the CLI |
-| **M6** | Closure | Final handoff. Owner requests, one consolidated list: publishing (push; a weights release, about 165 MB for the deliverable tier, about 1.7 GB for the full-audit tier), the optional solar end-state commit, deletion of duplicated data |
+| **M6** | Closure | Final handoff. Owner requests, one consolidated list: publishing (push; a weights release, about 165 MB for the deliverable tier, about 1.5 GB for the full-audit tier), the optional solar end-state commit, deletion of duplicated data |
 
 **WON'T (closed):**
 - C3; Z (zero-shot); recipe or LR sweeps; any training for performance;
@@ -270,7 +270,7 @@ Brief and output: `data/interim/capstone_pilot/critic_a4_{brief,out}.md`.
 | # | Finding | Rating | Resolution | Impact |
 |---|---|---|---|---|
 | 1 | `filter-repo` rewrites the commit hashes cited as provenance; prefer a full-history copy | consequential | **Reject, with new evidence.** The full history contains a Kaggle credential in the root commit. Removing it rewrites all hashes, so hash preservation is unattainable in a shareable repo either way. The concern is met by kept dates and order, a commit map in `PROVENANCE.md`, the unchanged source repo as anchor, and test 5 (recorded shas match committed scripts). | Method kept; tests 2 and 5 added |
-| 2 | A clean clone cannot reproduce without an artifact manifest and a distribution route | consequential | **Accept, modified.** M5 adds `ARTIFACTS.md` and hash verification with two tiers: deliverable (3 weight files, about 165 MB) and full audit (18 run weights plus 5 solar checkpoints, about 1.7 GB). Data are fetched from the official sources, not redistributed. Remote distribution needs owner approval (M6). | New M5 content; test 7 |
+| 2 | A clean clone cannot reproduce without an artifact manifest and a distribution route | consequential | **Accept, modified.** M5 adds `ARTIFACTS.md` and hash verification with two tiers: deliverable (3 weight files, about 165 MB) and full audit (13 further run weights plus 5 solar checkpoints, about 1.5 GB). Data are fetched from the official sources, not redistributed. Remote distribution needs owner approval (M6). | New M5 content; test 7 |
 | 3 | Avoid "clinical diagnostic system" wording | consequential | **Accept.** §11.3 claims discipline; the README carries a disclaimer. Renaming the owner's folder is suggested to the owner, not done. | Wording |
 | 4 | Do not present the 3 points as a causal curve | consequential | **Accept; already in force** (`C1_C2_REPORT.md` §5). Carried into M4. | None |
 | 5 | Streamlit out unless the rubric requires it | — | **Accept.** It disagreed with the draft's optional S1; S1 moved to WON'T, since no AC needs it. | Scope reduced |
@@ -279,5 +279,18 @@ Brief and output: `data/interim/capstone_pilot/critic_a4_{brief,out}.md`.
 | 8 | Record package, CUDA and GPU versions and inference resources | minor | Accept (M4). | Report content |
 
 **No second round** (workflow §3.2): the resolution kept the draft's decisions or adopted the critic's own recommendations. No headline number changed, and no consequential finding is open.
+
+### 11.8 Record audit while drafting the final report (2026-11-28, before any FIVES result was viewed)
+
+The report-drafting subagent cross-checked the records. Its findings, and the lead's resolutions:
+
+| # | Finding (V) | Resolution | Impact |
+|---|---|---|---|
+| 1 | §4 promised "recall stratified by vessel width". The binding C1/C2 spec never included it, and it was never computed. | **Recorded as a deviation; not computed.** It informs no AC, decision or confirmatory claim. Computing it now would be post-hoc analysis on an exposed test set (§11.5 WON'T). The w16 deficit is already characterized as a ranking deficit (AP, AUC, clDice, oracle threshold). | Deviation listed in the final report |
+| 2 | No commit predates the Stage 1 (b1) results. They were committed with `dcb8028`. | Accept. The report presents b1 as a pilot whose rule has no commit-evidenced pre-registration. C1/C2 and FIVES do have one. | Wording |
+| 3 | `c1c2_tables.md` prints an NI p-value for b1. | Accept. The report labels it "computed mechanically; no claim" (A2 iii–iv). The generator stays unchanged, so the output still regenerates exactly. | Wording |
+| 4 | The demo image 06_h is the best of the 30 HRF test images (0.885 vs median 0.804). | Accept. M3 now chooses demo images by rule; 06_h is kept only as the AC5 equality check. | M3 changed |
+| 5 | The ImageNet encoder weights are torchvision's `densenet121-a639ec97.pth`, not timm's. | Accept. The licence section uses this. | Wording |
+| 6 | Counts: 16 run weights, not 18; `src/` closure 611 lines; 2 new tests missing from the allow-list; regenerated outputs differ only in line endings on Windows. | Corrected in §11.4–§11.5. | Factual corrections |
 
 **Owner security notice (not a capstone item).** The solar repo's root commit `b15f274` contains a Kaggle API token. The solar history must not be pushed as is, and the token should be revoked at Kaggle if it is not already.
