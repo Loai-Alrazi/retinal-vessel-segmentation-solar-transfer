@@ -82,21 +82,21 @@ This is the deliverable on S without the FOV-diameter rescaling (s = 1), with ev
 
 | On S (100 images), paired | Rescaled (protocol) | Native (diagnostic) | Native − rescaled [image-bootstrap CI95] | Images where native is better |
 |---|---|---|---|---|
-| Dice | 0.3970 | 0.6533 | +25.6 pp [+23.2, +28.1] | 98/100 |
-| Full-FOV AUC | 0.8715 | 0.9523 | +8.1 pp | 100/100 |
-| AP | 0.6490 | 0.8351 | +18.6 pp | 100/100 |
+| Dice | 0.3970 | 0.6533 | +25.64 pp [+23.27, +28.04] | 98/100 |
+| Full-FOV AUC | 0.8715 | 0.9523 | +8.09 pp [+7.10, +9.10] | 100/100 |
+| AP | 0.6490 | 0.8351 | +18.61 pp [+16.15, +21.15] | 100/100 |
 
 Per category, native Dice ranges from 0.53 (glaucoma) to 0.79 (normal); see `fives_tables.md`.
 
 **What it shows (M, diagnostic):** on this dataset, the pre-registered rule of matching FOV diameter to HRF (upsampling ≈ 1.62×) degraded the model on nearly every image. Even the threshold-free ranking got worse.
 
-The overlays (§6) rule out a geometry defect. TP lies on the vessels, with no offset bands. The failure is **under-segmentation**: vessels fall below threshold, with few false positives.
+The displayed overlays (§6) show no misalignment, with TP on the vessels and no offset bands. They cannot exclude geometry errors dataset-wide. The failure is **under-segmentation**: vessels fall below threshold, with few false positives.
 
 **H (untested):** FOV-diameter matching assumes vessel appearance scales with FOV size. The upsampled FIVES vessels are wider and blurrier than the HRF vessels the model learned. Differences in field angle, optics or compression would break that assumption.
 
 **Consequences:**
 1. AC4 measures the deliverable under the pre-registered preprocessing. It understates what the model achieves at native scale on FIVES.
-2. The transfer contrasts of §2 ran in the same degraded regime, which limits their external validity.
+2. The transfer contrasts of §2 used the same rescaling. Its effect on individual IN/SOL runs, or on their Δ, was not tested, which limits how far the contrasts can be interpreted externally.
 3. **No choice changes.**
    - The deliverable, the AC4 number and the CLI's default preprocessing stay as pre-registered.
    - Choosing a different default on this evidence would turn FIVES into a selection set. DR-001 §9 (d) would then require a new, separately pre-registered, untouched test set, and DR-001 §11.5 places that out of scope.
@@ -108,13 +108,13 @@ The rule sorts images by (deliverable Dice, stem) and takes the lower median and
 - **FIVES:** `115_G` (0.4393) and `136_G` (0.0002).
 - **HRF:** `12_g` (0.8038) and `09_dr` (0.7097).
 
-**Reproduction.** The CLI reproduced every record value exactly. On FIVES it took 15.3 s per image with a 2.0 GB peak on the 6 GB GPU; on HRF, 10.0 s.
+**Reproduction.** The CLI reproduced each record's Dice, clDice and full-FOV AUC exactly. AP differs slightly, because the CLI uses the full FOV and the records a 400k-pixel subsample. On FIVES it took 15.3 s per image with a 2.0 GB peak on the 6 GB GPU; on HRF, 10.0 s.
 
 **`136_G`** is a very dark, low-contrast image. The model predicts almost nothing on it, and its label marks only a few major vessels.
 
 ## 7. Deviations
 
-- **Label-format guard bound** (FIVES_SPEC A4): changed during the run, before any result was viewed. It restored the protocol's full image set, so two `eval_sha` versions appear in the records.
+- **Label-format guard bound** (FIVES_SPEC A4): changed during the run, after viewing one label-derived QC statistic (the guard message) and before any prediction-based or performance result was viewed. It restored the protocol's full image set, so two `eval_sha` versions appear in the records.
 - **Demo-overlay label reads** happened after the analysis (§1).
 
 No scoring rule, model, threshold, subset or image set was changed.
@@ -127,3 +127,7 @@ No scoring rule, model, threshold, subset or image set was changed.
 - **One external dataset.**
 - **b1 is untested** (its weights were not saved).
 - **Generalization of the AC4 numbers.** They describe this model under this preprocessing, not retinal vessel segmentation in general.
+
+## 9. Critic round
+
+There was one Codex read-only round, covering this report and `CAPSTONE_REPORT.md`; resolutions are in `CAPSTONE_REPORT.md` §13. Here they changed the diagnostic CIs to the generated values (§5), the overlay and reproduction wording (§5–§6), the guard-timing wording (§7), and the untested-effect wording for the contrasts (§5).

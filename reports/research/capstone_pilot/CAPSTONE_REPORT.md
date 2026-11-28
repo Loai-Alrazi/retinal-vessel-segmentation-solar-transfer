@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We asked whether a DenseNet121 encoder pretrained for solar H-α filament segmentation (SOL) can replace an ImageNet encoder (IN) for native-resolution retinal vessel segmentation, comparing the two at three training-label budgets on HRF under a pre-registered, matched-decoder, paired-replicate protocol with one shared training recipe. On HRF (M), SOL was HARMFUL with a 1/16-image labelled window (Δ Dice −6.22 pp, 0/5 replicates positive), NOT SUPPORTED with one image (+0.17 pp, no non-inferiority margin pre-registered), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) with 12 images (+0.02 pp). The deliverable, a 3-replicate IN ensemble with flip4 test-time augmentation chosen by a pre-registered validation rule, passed AC2 on HRF 06–15 with mean per-image Dice 0.8149 and full-FOV AUC 0.9847 (M). On the independent FIVES test set (M), none of the four pre-registered external claims was confirmed: AP w16 and AP b12 NOT CONFIRMED, Dice harm w16 NOT REPLICATED, Dice NI b12 NOT SHOWN, with all Holm-adjusted p ≥ 0.29. Between-replicate variance there was an order of magnitude larger than on HRF, so the external test is inconclusive. Without retraining, the deliverable reached Dice 0.402 [0.366, 0.440] and full-FOV AUC 0.874 [0.859, 0.887] on the 200 FIVES test images. A diagnostic-only run without the pre-registered FOV-diameter rescaling scored 25.6 pp higher Dice on 98 of 100 paired images: the rescaling rule, not the domain alone, degraded external performance, although by protocol this changes no choice. Under this shared recipe, no benefit from the solar-filament source was shown at any tested budget; it was harmful at the smallest budget on HRF, and that harm was not replicated externally. The system is a research segmentation model, not a diagnostic device.
+We asked whether a DenseNet121 encoder pretrained for solar H-α filament segmentation (SOL) can replace an ImageNet encoder (IN) for native-resolution retinal vessel segmentation, comparing the two at three training-label budgets on HRF under a matched-decoder, paired-replicate protocol with one shared training recipe. The protocol was pre-registered for the 1/16-window and 12-image budgets and for the external test; the 1-image budget was a pilot whose pre-registration has no commit evidence. On HRF (M), SOL was HARMFUL with a 1/16-image labelled window (Δ Dice −6.22 pp, 0/5 replicates positive), NOT SUPPORTED with one image (+0.17 pp, no non-inferiority margin pre-registered), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) with 12 images (+0.02 pp). The deliverable, a 3-replicate IN ensemble with flip4 test-time augmentation chosen by a pre-registered validation rule, passed AC2 on HRF 06–15 with mean per-image Dice 0.8149 and full-FOV AUC 0.9847 (M). On the independent FIVES test set (M), none of the four pre-registered external claims was confirmed: AP w16 and AP b12 NOT CONFIRMED, Dice harm w16 NOT REPLICATED, Dice NI b12 NOT SHOWN, with all Holm-adjusted p ≥ 0.29. Between-replicate variance there was an order of magnitude larger than on HRF, so the external test is inconclusive. Without retraining, the deliverable reached Dice 0.402 [0.366, 0.440] and full-FOV AUC 0.874 [0.859, 0.887] on the 200 FIVES test images. A diagnostic analysis (§6.5) shows that this external result is strongly sensitive to the pre-registered scale normalization; by protocol it changes no choice. Under this shared recipe, no benefit from the solar-filament source was shown at any tested budget; it was harmful at the smallest budget on HRF, and that harm was not replicated externally. The system is a research segmentation model, not a diagnostic device.
 
 ## 1. Question
 
@@ -169,7 +169,7 @@ Subset S (100 images), Δ = SOL − IN, each run at its own HRF-validation thres
 - **w16:** the HRF harm is not replicated. Its point estimate is negative, but both intervals include 0.
 - **b12:** non-inferiority is not shown. The point estimates favour SOL (+6.62 pp Dice; +8.12 pp AP, with 3/3 replicates positive and the crossed-bootstrap interval above 0), but the replicate-t intervals (df = 2) are very wide. No external benefit is claimed.
 - **Variance.** Per-replicate Δ Dice at b12 is −0.06 to +14.35 pp on FIVES, against −0.07 to +0.10 pp on HRF. The external test is therefore **inconclusive**: it neither replicates nor contradicts the HRF verdicts.
-- **Regime.** These contrasts ran under the FOV-diameter rescaling that the diagnostic (§6.5) shows degraded every model on FIVES.
+- **Regime.** These contrasts ran under the FOV-diameter rescaling that the diagnostic (§6.5) found degrading for the deliverable. Its effect on individual IN/SOL runs, or on their Δ, was not tested.
 - **Exploratory, no decision:** Dice at t = 0.5 gives w16 −2.73 pp and b12 +7.33 pp, with wide intervals (`fives_tables.md`).
 
 External transfer statements cite only this table.
@@ -192,17 +192,17 @@ External transfer statements cite only this table.
 
 ### 6.5 Native-resolution diagnostic — DIAGNOSTIC ONLY
 
-The deliverable on subset S **without** the FOV-diameter rescaling, i.e. at s = 1. It measures sensitivity to the scale rule, which CLI users meet on non-HRF images. It is never a headline number.
+The deliverable on subset S **without** the FOV-diameter rescaling, i.e. at s = 1. It measures sensitivity to the scale rule, which CLI users meet on non-HRF images. It is never a headline number. Numbers come from `fives_tables.md` (seeded image bootstrap).
 
 | On S (100 images), paired | Rescaled (protocol) | Native (diagnostic) | Native − rescaled | Images where native is better |
 |---|---|---|---|---|
-| Dice | 0.3970 | 0.6533 | +25.6 pp [+23.2, +28.1] | 98/100 |
-| Full-FOV AUC | 0.8715 | 0.9523 | +8.1 pp | 100/100 |
-| AP | 0.6490 | 0.8351 | +18.6 pp | 100/100 |
+| Dice | 0.3970 | 0.6533 | +25.64 pp [+23.27, +28.04] | 98/100 |
+| Full-FOV AUC | 0.8715 | 0.9523 | +8.09 pp [+7.10, +9.10] | 100/100 |
+| AP | 0.6490 | 0.8351 | +18.61 pp [+16.15, +21.15] | 100/100 |
 
 **What the diagnostic shows (M):**
 - Matching the FOV diameter to HRF, which upsamples FIVES by about 1.62×, degraded the model on nearly every image. Even its threshold-free ranking got worse.
-- The overlays (Figure 4) rule out a geometry defect. The failure is under-segmentation without misalignment.
+- The displayed overlays (Figure 4) show no misalignment, though they cannot exclude geometry errors dataset-wide. The visible failure is under-segmentation.
 - **H:** vessel appearance does not scale with FOV diameter across these cameras.
 
 **Consequences:**
@@ -235,7 +235,7 @@ python scripts/capstone/predict_vessels.py data/external/hrf/images/06_h.jpg --n
 - **What it shows:** on FIVES the failure is under-segmentation with no misalignment. `136_G` is a very dark, low-contrast image whose label marks only a few major vessels.
 - **06_h**, the best HRF test image (0.885), is used only as the exact-reproduction check above.
 
-Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI reproduced all four record values exactly.
+Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI reproduced each record's Dice, clDice and full-FOV AUC exactly. AP differs slightly, because the CLI uses the full FOV and the records a 400k-pixel subsample.
 
 **Environment that produced every result:**
 - Python 3.11.17, torch 2.6.0+cu124, CUDA 12.4, timm 1.0.31;
@@ -246,17 +246,12 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 
 | ID | Criterion (DR-001 §6) | Status | Evidence |
 |---|---|---|---|
-| AC1 | Every number regenerable from JSON records; checkpoint sha256 unchanged | **MET** (M).
-- **HRF:** integrity checks all true; `summary.json` byte-exact; 16/16 weights re-hash.
-- **FIVES:** 200/200 records; `fives-analyze` and `fives_tables.py` regenerate byte-identically.
-- **Solar checkpoints:** sha256 unchanged before and after FIVES.
-- **Provenance:** 418/418 recorded hashes match committed scripts.
-- **Stage 1 records** carry no script hash. | `capstone_summary.json`, `c1c2_tables.md`, `scripts/capstone/check_provenance.py`, `scripts/capstone/artifacts.json` |
+| AC1 | Every number regenerable from JSON records; checkpoint sha256 unchanged | **MET, with one exception** (M). HRF: integrity checks true, `summary.json` byte-exact, 16/16 weights re-hash. FIVES: 200/200 records; `fives-analyze` and `fives_tables.py` regenerate byte-identically, including the paired diagnostic. Solar sha256 unchanged before and after FIVES. Provenance 418/418. **Exception:** Stage 1 (b1) records carry no script hash; their code identity rests on commit `dcb8028`, which also holds the results | `capstone_summary.json`, `c1c2_tables.md`, `fives_tables.md`, `scripts/capstone/check_provenance.py`, `scripts/capstone/artifacts.json` |
 | AC2 | Full-budget model on HRF 06–15: Dice ≥ 0.80 and full-pixel AUC ≥ 0.975 | **PASS** (0.8149 / 0.9847; pooled 0.8199 / 0.9847) | `deliverable_hrf.json` |
-| AC3 | Transfer tested at ≥ 3 budgets with the pre-registered rule; verdict stated even if null | **MET**: w16 HARMFUL, b1 NOT SUPPORTED, b12 NOT SUPPORTED / NON-INFERIOR | `capstone_summary.json`, `summary.json`, `C1_C2_REPORT.md` §3 |
+| AC3 | Transfer tested at ≥ 3 budgets with the pre-registered rule; verdict stated even if null | **MET, qualified**: w16 HARMFUL, b1 NOT SUPPORTED, b12 NOT SUPPORTED / NON-INFERIOR, all under the same rule. w16 and b12 have commit-evidenced pre-registration. b1 is a Stage 1 pilot: its rule predates its results according to `STAGE1_REPORT.md`, but no timestamped commit can verify that (§5) | `capstone_summary.json`, `summary.json`, `C1_C2_REPORT.md` §3 |
 | AC4 | External test on a second dataset, no retraining | **MET** (reported once, no retraining, no pass mark): Dice 0.4023, AUC 0.8737 overall; the confirmatory family is inconclusive | `fives_summary.json`, `fives_tables.md`, `FIVES_REPORT.md` |
-| AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET**: HRF about 10 s and FIVES 15.3 s per image, peak 2.0 GB; demo images chosen by rule; the CLI reproduces the records exactly | `demo/*.json`, `figures/fig4_demo.png` |
-| AC6 | Limitations, data licences and all deviations documented | **DRAFT** (this report §9–§11), pending one critic round | this file |
+| AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET**: about 10 s per image on HRF and 15.3 s on FIVES, peak 2.0 GB; demo images chosen by rule; the CLI reproduces each record's Dice, clDice and full-FOV AUC exactly | `demo/*.json`, `figures/fig4_demo.png` |
+| AC6 | Limitations, data licences and all deviations documented | **MET**: §9–§11, after one Codex critic round with no open consequential finding (§13) | this file, `FIVES_REPORT.md` |
 
 ## 9. Limitations
 
@@ -304,9 +299,25 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 | C3 not run (trigger met); zero-shot Z not run | `df0121b` | After C1 | 0.5–6.9 Mpx transition unresolved |
 | b1 has no external test (weights not saved) | `3e883db` | Before FIVES | DR-001 §4 not met for b1 |
 | Recall stratified by vessel width (planned in DR-001 §4; absent from the binding C1/C2 spec) was never computed. The omission was recorded only afterwards. | `1733ecc` (DR-001 §11.8) | Found while drafting this report; not computed afterwards, because that would be post-hoc analysis on an exposed test set | A planned readout of DR-001 §4 is missing; no AC or verdict depends on it |
-| FIVES label-format guard: lower bound 0.01 → 0.001 (FIVES_SPEC A4) | `5af3efc` | During `fives-run`, after it halted at `122_G` (121/200 done); before any FIVES result or summary was viewed | Restores the protocol's all-200 image set; no scoring rule, model or threshold changed; two `eval_sha` versions in the FIVES records |
+| FIVES label-format guard: lower bound 0.01 → 0.001 (FIVES_SPEC A4) | `5af3efc` | During `fives-run`, after it halted at `122_G` (121/200 done); after viewing one label-derived QC statistic (the guard message), before any prediction-based or performance result was viewed | Restores the protocol's all-200 image set; no scoring rule, model or threshold changed; two `eval_sha` versions in the FIVES records |
 | Demo images chosen by rule (lower-median and minimum Dice), replacing the ad hoc 06_h | `1733ecc` (DR-001 §11.8) | After AC2 scoring showed 06_h is the best HRF test image | Figure 4 is representative; 06_h kept only as the exact-reproduction check |
 
 ## 12. How to reproduce
 
 See the capstone repository's `README.md`: installation, data from official sources, weight hash verification, regeneration of every table and figure, the CLI, and the provenance check (`PROVENANCE.md`).
+
+## 13. Critic round (workflow §3; Codex read-only)
+
+The critic first wrote its own reading of the FIVES evidence. It matched every verdict, and it judged both the guard amendment and the decision not to change the CLI default correct. It then audited this report and `FIVES_REPORT.md` against the records. Every principal verdict, effect, CI, p-value and AC2/AC4 value matched.
+
+| # | Finding | Rating | Resolution | Impact |
+|---|---|---|---|---|
+| 1 | Diagnostic number and causal phrase in the abstract (a headline) | consequential | Accept: the abstract keeps a non-numeric pointer to §6.5 | Wording |
+| 2 | "Degraded every model": only the deliverable was tested natively | consequential | Accept: its effect on individual runs and on Δ is stated as untested | Wording |
+| 3 | Three-budget pre-registration overstated (b1 has no commit evidence) | consequential | Modify: AC3 reported MET, qualified, with the criterion unchanged; the abstract scopes pre-registration to w16, b12 and FIVES | Status wording |
+| 4 | Paired diagnostic CI and counts not machine-generated; Stage 1 has no script hash | consequential | Accept: the comparison was added to `fives_tables.py` (seeded) and its values cited; AC1 states the Stage 1 exception | Generator; status |
+| 5 | "Exact reproduction" overstated: CLI AP uses the full FOV | minor | Accept | Wording |
+| 6 | The overlays cannot "rule out" geometry errors dataset-wide | minor | Accept | Wording |
+| 7 | The guard amendment followed one label-derived QC statistic | minor | Accept: precise timing wording | Wording |
+
+No decision or headline number changed, so there is no second round (workflow §3.2).

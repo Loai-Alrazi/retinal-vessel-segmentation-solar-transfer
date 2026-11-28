@@ -58,6 +58,16 @@ These dice_t05 contrasts are exploratory; deltas and intervals are percentage po
 | Glaucoma | 0.5301 [0.4068, 0.6493] | 0.9086 [0.8612, 0.9486] | 0.7009 [0.5690, 0.8186] | 0.5662 [0.4397, 0.6850] |
 | Normal | 0.7895 [0.7619, 0.8155] | 0.9793 [0.9755, 0.9827] | 0.9226 [0.9098, 0.9342] | 0.8060 [0.7770, 0.8323] |
 
+## Native vs rescaled, paired on subset S — DIAGNOSTIC ONLY
+
+Images: 100. Image-bootstrap CI95 of the mean difference (10,000 draws, seed 70000).
+
+| Metric | Rescaled (protocol) | Native (diagnostic) | Native − rescaled (pp) | CI95 (pp) | Native better |
+|---|---|---|---|---|---|
+| dice | 0.3970 | 0.6533 | +25.64 | [+23.27, +28.04] | 98/100 |
+| auc_full | 0.8715 | 0.9523 | +8.09 | [+7.10, +9.10] | 100/100 |
+| ap | 0.6490 | 0.8351 | +18.61 | [+16.15, +21.15] | 100/100 |
+
 ## Demo selection rule
 
 Sort all images with a deliverable result by `(deliverable Dice, stem)` ascending.

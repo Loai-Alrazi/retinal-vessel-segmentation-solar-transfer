@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 
 OUT = Path(__file__).resolve().parents[3] / "reports/research/capstone_pilot"
 BUDGET_REPS = {"w16": 5, "b12": 3}
@@ -71,6 +73,28 @@ def _bootstrap_tables(title, values):
     return lines
 
 
+def _paired_native(rows):
+    """Deliverable rescaled (protocol) vs native (diagnostic) on the images that have both; descriptive only."""
+    paired = [row["models"] for _, row in sorted(rows.items())
+              if {"deliverable", "diagnostic_native"} <= set(row.get("models", {}))]
+    lines = ["## Native vs rescaled, paired on subset S — DIAGNOSTIC ONLY", ""]
+    if not paired:
+        return lines + ["No image has both results."]
+    lines += [f"Images: {len(paired)}. Image-bootstrap CI95 of the mean difference (10,000 draws, seed 70000).", "",
+              "| Metric | Rescaled (protocol) | Native (diagnostic) | Native − rescaled (pp) | CI95 (pp) | Native better |",
+              "|---|---|---|---|---|---|"]
+    rng = np.random.default_rng([70000])
+    for metric in ("dice", "auc_full", "ap"):
+        rescaled = np.array([m["deliverable"][metric] for m in paired])
+        native = np.array([m["diagnostic_native"][metric] for m in paired])
+        diff = native - rescaled
+        boot = diff[rng.integers(diff.size, size=(10000, diff.size))].mean(axis=1)
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        lines.append(f"| {metric} | {rescaled.mean():.4f} | {native.mean():.4f} | {pp(diff.mean())} | "
+                     f"[{100 * lo:+.2f}, {100 * hi:+.2f}] | {int((diff > 0).sum())}/{diff.size} |")
+    return lines
+
+
 def render(summary: dict, rows: dict[str, dict]) -> str:
     """Return a complete Markdown report without reading or writing files."""
     deliverable = {stem: row for stem, row in rows.items() if "deliverable" in row.get("models", {})}
@@ -136,6 +160,8 @@ def render(summary: dict, rows: dict[str, dict]) -> str:
         f"Native-resolution diagnostic — {diagnostic.get('label', 'DIAGNOSTIC ONLY')}",
         diagnostic["results"],
     )
+
+    lines += ["", *_paired_native(rows)]
 
     ordered = sorted(
         ((row["models"]["deliverable"]["dice"], stem) for stem, row in deliverable.items()),
