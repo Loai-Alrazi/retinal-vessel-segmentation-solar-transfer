@@ -102,7 +102,7 @@ Commit times are git author times (+0300); run times come from the records and h
 - The FIVES protocol was committed before any FIVES data was viewed. A3 was committed after the HRF results and before the first FIVES test prediction.
 - **Stage 1's rule is not evidenced by git.** No commit predates the Stage 1 results; their pre-result status rests on `STAGE1_REPORT.md` and the decision memo.
 
-**Governance.** `analyze` aborts on any pairing mismatch; deliverable and FIVES outputs are write-once; DR-001 (§7), the C1/C2 report (§11) and A4 (§11.7) each had one Codex read-only critic round. Every run record carries the sha256 of its script's bytes: `check_provenance.py` matched 54/54 recorded hashes at commit `524a7f9` and 134/134 when this draft was written, with FIVES records still accumulating (M). Stage 1 records predate the `script_sha` field and carry only initialisation and plan hashes.
+**Governance.** `analyze` aborts on any pairing mismatch; deliverable and FIVES outputs are write-once; DR-001 (§7), the C1/C2 report (§11) and A4 (§11.7) each had one independent read-only critic round. Every run record carries the sha256 of its script's bytes: `check_provenance.py` matched 54/54 recorded hashes at commit `524a7f9` and 134/134 when this draft was written, with FIVES records still accumulating (M). Stage 1 records predate the `script_sha` field and carry only initialisation and plan hashes.
 
 ## 6. Results
 
@@ -251,7 +251,7 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 | AC3 | Transfer tested at ≥ 3 budgets with the pre-registered rule; verdict stated even if null | **MET, qualified**: w16 HARMFUL, b1 NOT SUPPORTED, b12 NOT SUPPORTED / NON-INFERIOR, all under the same rule. w16 and b12 have commit-evidenced pre-registration. b1 is a Stage 1 pilot: its rule predates its results according to `STAGE1_REPORT.md`, but no timestamped commit can verify that (§5) | `capstone_summary.json`, `summary.json`, `C1_C2_REPORT.md` §3 |
 | AC4 | External test on a second dataset, no retraining | **MET** (reported once, no retraining, no pass mark): Dice 0.4023, AUC 0.8737 overall; the confirmatory family is inconclusive | `fives_summary.json`, `fives_tables.md`, `FIVES_REPORT.md` |
 | AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET**: about 10 s per image on HRF and 15.3 s on FIVES, peak 2.0 GB; demo images chosen by rule; the CLI reproduces each record's Dice, clDice and full-FOV AUC exactly | `demo/*.json`, `figures/fig4_demo.png` |
-| AC6 | Limitations, data licences and all deviations documented | **MET**: §9–§11, after one Codex critic round with no open consequential finding (§13) | this file, `FIVES_REPORT.md` |
+| AC6 | Limitations, data licences and all deviations documented | **MET**: §9–§11, after one independent critic round with no open consequential finding (§13) | this file, `FIVES_REPORT.md` |
 
 ## 9. Limitations
 
@@ -306,7 +306,7 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 
 See the capstone repository's `README.md`: installation, data from official sources, weight hash verification, regeneration of every table and figure, the CLI, and the provenance check (`PROVENANCE.md`).
 
-## 13. Critic round (workflow §3; Codex read-only)
+## 13. Critic round (workflow §3; independent read-only review)
 
 The critic first wrote its own reading of the FIVES evidence. It matched every verdict, and it judged both the guard amendment and the decision not to change the CLI default correct. It then audited this report and `FIVES_REPORT.md` against the records. Every principal verdict, effect, CI, p-value and AC2/AC4 value matched.
 

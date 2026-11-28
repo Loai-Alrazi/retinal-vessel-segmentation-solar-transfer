@@ -179,7 +179,7 @@ HRF's test set has now been used for AC2. Any later model is post hoc on HRF (A2
 - **C2 has n = 3.** Its replicate-t interval has df = 2, and the crossed bootstrap has only 3 replicate clusters. The NI result rests on tightly clustered replicate means, which is a weak estimate of between-replicate variance; a fourth replicate could widen the interval.
 - **No interaction test.** The budget × arm interaction was not tested (§6), and update counts differ between b1 and b12.
 
-## 11. Critic round (workflow §3; Codex read-only)
+## 11. Critic round (workflow §3; independent read-only review)
 
 The critic first derived the verdicts independently, then recomputed per-replicate Δ and the arm-selection inputs from the records. Every verdict and number matched. It concurred on deferring C3 and on pre-registering FIVES replication tests in one Holm family.
 

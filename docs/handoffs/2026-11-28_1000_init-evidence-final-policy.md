@@ -27,7 +27,7 @@
 | IN w16 | Not released |
 | SOL and solar weights | Withheld until the owner archives the Kaggle rules |
 
-**Critic:** one Codex round (`data/interim/capstone_pilot/critic_a5c_*`). It concurred, except for early private sharing of the solar and SOL weights, which was rejected.
+**Critic:** one independent critic round (`data/interim/capstone_pilot/critic_a5c_*`). It concurred, except for early private sharing of the solar and SOL weights, which was rejected.
 
 ## 2. Verification
 - Tests: 20/20 pass.

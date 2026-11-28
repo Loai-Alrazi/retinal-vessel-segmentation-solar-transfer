@@ -173,7 +173,7 @@ Method: skeleton-weighted local diameter 2·EDT − 1; contrast (ring − in)/ri
 
 ### 6.1 ARCADE scorer — exact scope
 
-Our reading of `evaluation/evaluate_segmentation.py` was checked against an independent Codex read; the scope column uses the real test GT.
+Our reading of `evaluation/evaluate_segmentation.py` was checked against an independent read; the scope column uses the real test GT.
 
 | Behaviour (code) | Scope on real GT (V) | Practical effect |
 |---|---|---|
@@ -184,7 +184,7 @@ Our reading of `evaluation/evaluate_segmentation.py` was checked against an inde
 | Mean over images of the per-image mean over GT classes | — | Images with few segments weigh the same as complex ones |
 | Invalid polygon → `buffer(0)` repair; if it splits into pieces, an identical copy scores largest / total | Invalid GT polygons: test 13/1,672, val 7/1,168, train 79/4,976. Only 1 (test) and 1 (train) split into pieces; the self-score loss is < 10⁻⁴ (V, own shapely check, `scripts/polygon_validity.py`) | **Negligible on real GT**. Degenerate (zero-area) first polygons score 0; malformed annotations and images without GT crash the scorer (`mean([])`) |
 
-**Independent confirmation.** Codex was given only the code and our questions, not our conclusions (`scratchpad/codex_arcade.md`). It confirms every row with line citations. It adds: the last piece wins on MultiPolygon area ties; duplicate filenames can mix scores across images; the asserts compare only the counts of images and categories.
+**Independent confirmation.** An independent reviewer was given only the code and our questions, not our conclusions (a session file). It confirms every row with line citations. It adds: the last piece wins on MultiPolygon area ties; duplicate filenames can mix scores across images; the asserts compare only the counts of images and categories.
 
 **Net scope.** The GT-side quirks are negligible. The substantive behaviours all act on **predictions**: the image-zeroing rule, first-only selection, MultiPolygon under-counting and macro averaging. Their practical size can only be measured on model outputs. The audit is therefore a real contribution, but its **magnitude is unknown** until models exist.
 | Leaderboard provenance | README: "evaluation… mean F1 on 300 images"; the evaluation README is a stub ("Will be updated on 02.06.2023"). The script reads `/opt/app/ground-truth/…` and `/input/…`, the Grand Challenge container paths | Very likely, **not confirmed**, that this is the leaderboard scorer |

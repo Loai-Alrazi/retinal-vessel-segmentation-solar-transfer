@@ -1,6 +1,6 @@
 # Research and Engineering Workflow
 
-`CLAUDE.md` links to this file, and it applies to every session.
+The project rules file links to this file, and it applies to every session.
 
 **Labels used in all reports:**
 - **V/M** — verified or measured.
@@ -26,9 +26,9 @@ The lead challenges its own assumptions and any instructions given to it. If evi
 | Role | Default executor | Use when | Output |
 |---|---|---|---|
 | Researcher | `general-purpose` subagent (web) | Narrow, decision-relevant facts from primary sources | ≤ 500 words; each item tagged VERIFIED or UNVERIFIED, with a URL |
-| Implementer | Lead inline. Codex (`codex-delegate` skill) for well-specified code over about 50 lines | A spec exists and the acceptance tests are clear | A diff, which the lead reviews before keeping it |
-| Critic | **Codex read-only**. A different model family gives independent criticism. | Before a consequential decision, or before results that would be expensive to redo | ≤ 500 words: its own recommendation, the flaws it found, each rated consequential or minor |
-| Verifier | Codex read-only, or a script | Checking code or a method against its spec, before GPU time is spent | Pass/fail per item, with `file:line` |
+| Implementer | Lead inline, or a delegated code assistant for well-specified code over about 50 lines | A spec exists and the acceptance tests are clear | A diff, which the lead reviews before keeping it |
+| Critic | **An independent read-only reviewer** (a different model family) gives independent criticism. | Before a consequential decision, or before results that would be expensive to redo | ≤ 500 words: its own recommendation, the flaws it found, each rated consequential or minor |
+| Verifier | An independent read-only reviewer, or a script | Checking code or a method against its spec, before GPU time is spent | Pass/fail per item, with `file:line` |
 
 **Delegation rules:**
 - Delegate only when it materially improves quality or saves the lead's context. A lookup of 2–3 tool calls is done inline.
@@ -67,7 +67,7 @@ They never trigger a restart of an audit or development cycle on their own.
    - the decision rule, with thresholds and CIs;
    - the planned cost.
    Analysis code that encodes the rule is written and reviewed **before** results exist.
-3. **Benchmark cost first** with a short `bench` run. Ask for owner approval above the limits in `CLAUDE.md`.
+3. **Benchmark cost first** with a short `bench` run. Ask for owner approval above the limits in the project rules file.
 4. **Each run writes a JSON record** containing:
    - the configuration and seeds;
    - init hashes for the encoder and decoder;
@@ -115,7 +115,7 @@ Save as `docs/handoffs/YYYY-MM-DD_HHMM_<topic>.md`. Verify it by reading the fil
 ## 9. Decision authority and completion discipline
 
 **Authority.** The lead decides every scientific and engineering question and records it in the decision record, giving evidence, alternatives, trade-offs, cost, risk and acceptance criteria in proportion to the decision's weight. The owner is asked only to authorize:
-- resources above the limits in `CLAUDE.md`;
+- resources above the limits in the project rules file;
 - destructive, irreversible or remote actions;
 - changes to the project's objectives.
 

@@ -1,6 +1,6 @@
 # Handoff — 2026-11-27 20:52 — Capstone decision made; C1 awaiting approval
 
-**Why this handoff was written:** the 40% context rule in `CLAUDE.md`.
+**Why this handoff was written:** the 40% context rule in the project rules file.
 
 **Session:** 99ef9c96-4890-44b2-b4bf-9a17833f92dd. This document is self-contained.
 
@@ -15,7 +15,7 @@
 > How much annotation does native-resolution vessel segmentation need, and does solar-filament pretraining reduce it?
 
 - ARCADE is not pursued.
-- The independent critic (Codex) **concurred**, reaching A on its own.
+- The independent critic **concurred**, reaching A on its own.
 
 **Records it supersedes:**
 - the conditional decision tree in `docs/CAPSTONE_DECISION_MEMO.md` §7;
@@ -24,7 +24,7 @@
 ## 2. Methodology
 
 Permanent workflow:
-- `CLAUDE.md`: auto-loaded; holds the hard rules.
+- The project rules file: auto-loaded; holds the hard rules.
 - `docs/RESEARCH_WORKFLOW.md`: roles, delegation, criticism, experiment governance, the anti-loop rule and the handoff template.
 
 No deviations from it have been agreed with the owner.
@@ -68,7 +68,7 @@ All integrity checks passed:
 
 **Working tree:**
 - `M reports/experiments/EXPERIMENT_LOG.md`: pre-existing, from before this research.
-- Untracked: `CLAUDE.md`, `docs/B1_PROTOCOL.md`, `docs/CAPSTONE_DECISION_MEMO.md`, `docs/CAPSTONE_DECISION_RECORD.md`, `docs/CAPSTONE_PROJECT_SELECTION.md`, `docs/RESEARCH_DIAGNOSIS_AND_PLAN.md`, `docs/RESEARCH_WORKFLOW.md`, `docs/handoffs/`, `reports/research/`, `scripts/research/`.
+- Untracked: the project rules file, `docs/B1_PROTOCOL.md`, `docs/CAPSTONE_DECISION_MEMO.md`, `docs/CAPSTONE_DECISION_RECORD.md`, `docs/CAPSTONE_PROJECT_SELECTION.md`, `docs/RESEARCH_DIAGNOSIS_AND_PLAN.md`, `docs/RESEARCH_WORKFLOW.md`, `docs/handoffs/`, `reports/research/`, `scripts/research/`.
 
 The owner should decide whether to commit them. Committing needs approval.
 
@@ -94,7 +94,7 @@ The owner should decide whether to commit them. Committing needs approval.
 
 ## 6. Active processes
 
-None. Stage 1 (task `blgreh7jx`) and the Codex critic (`bv7b06m5d`) have finished.
+None. Stage 1 (task `blgreh7jx`) and the independent critic (`bv7b06m5d`) have finished.
 
 The fact-check subagent was still running when this was written. Its result arrives only in session 99ef9c96. If that session ended first, see §7 item 3.
 
@@ -140,20 +140,20 @@ The lead still prefers retina in that case, on cost and reliability. The owner m
 6. Leave Stage 1 records and their analysis untouched. The new runs use new names, for example `IN_w16_r{r}`.
 
 **Then:**
-- one Codex read-only verification of the diff, as in workflow §2;
+- one independent read-only verification of the diff, as in workflow §2;
 - `bench` for cost;
 - **ask the owner for approval of C1 (≈ 1.1 GPU-h) and C2 (≈ 1.2 GPU-h)**;
 - run C1, then `analyze`.
 
 **Acceptance for this step:**
-- the diff passes Codex verification with no consequential issue still open;
+- the diff passes independent verification with no consequential issue still open;
 - the Stage 1 analysis reproduces exactly (rerun `analyze`, then compare `summary.json`);
 - the C1 pre-registration section is added to `STAGE1_REPORT.md` or to a new `C1_SPEC.md` **before** any run.
 
 ## 9. Resumption instructions
 
 **Read, in this order:**
-1. `CLAUDE.md`;
+1. the project rules file;
 2. this file;
 3. `docs/CAPSTONE_DECISION_RECORD.md`;
 4. `reports/research/capstone_pilot/STAGE1_REPORT.md`.

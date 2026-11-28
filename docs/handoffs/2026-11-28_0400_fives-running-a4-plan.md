@@ -10,7 +10,7 @@ The retinal vessel capstone. The binding scope is **DR-001 §11 (A4)**, which:
 - moves the capstone to an independent repository, extracted with history;
 - sets completion plan M1–M6, the WON'T list and the stopping conditions.
 
-§11.8 records audit corrections. Workflow §9 (decision authority, completion discipline) and the `CLAUDE.md` step 5 pointer are new.
+§11.8 records audit corrections. Workflow §9 (decision authority, completion discipline) and the project rules' step 5 pointer are new.
 
 ## 2. Methodology
 `docs/RESEARCH_WORKFLOW.md`. No owner-agreed deviations.
@@ -19,15 +19,15 @@ The retinal vessel capstone. The binding scope is **DR-001 §11 (A4)**, which:
 
 | Commit | What |
 |---|---|
-| `df0121b` | DR-001 A4, workflow §9, `CLAUDE.md` pointer; AC5 CLI verified (HRF 06_h Dice 0.884916369 = deliverable record; 10.2 s, 2.0 GB) |
+| `df0121b` | DR-001 A4, workflow §9, project-rules pointer; AC5 CLI verified (HRF 06_h Dice 0.884916369 = deliverable record; 10.2 s, 2.0 GB) |
 | `9d75a67` | `scripts/capstone/artifacts.py` + `artifacts.json`: 31 artifacts, tiers deliverable/audit/data, all verify |
 | `524a7f9` | `scripts/capstone/check_provenance.py` + test. Every recorded `script_sha`/`eval_sha` matches a committed script version in LF or CRLF form |
-| `5f2dedf` | `fives_tables.py`, `figures.py` (Codex, lead-reviewed), HRF figures fig1, fig2, fig4 |
+| `5f2dedf` | `fives_tables.py`, `figures.py` (delegated, lead-reviewed), HRF figures fig1, fig2, fig4 |
 | `1733ecc` | DR-001 §11.8: width-recall deviation, Stage 1 timing, rule-based demo, count fixes |
 | `5af3efc` | **FIVES_SPEC A4**: label guard 0.01 → 0.001 (`fives-run` halted at `122_G`, 121/200 done; fraction in [0.0095, 0.0100)). Committed before any further prediction |
 | `292e2c6` | `CAPSTONE_REPORT.md` draft with `<<FIVES…>>` placeholders, lead-reviewed |
 
-**Tests:** 56 pass. **Critic (A4):** Codex; brief and output in `data/interim/capstone_pilot/critic_a4_{brief,out}.md`.
+**Tests:** 56 pass. **Critic (A4):** independent review; brief and output in `data/interim/capstone_pilot/critic_a4_{brief,out}.md`.
 
 **Owner security notice:** the solar root commit `b15f274` hard-codes a Kaggle token. The capstone extraction excludes that file.
 
@@ -40,7 +40,7 @@ Nothing pushed.
 
 ## 5. Assets
 - Solar sha256 is unchanged before and after the first run segment: `data/interim/capstone_pilot/solar_sha_{before,after}_fives.txt`.
-- New-repo drafts (`CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `.gitattributes`) and `extract_capstone.sh` are kept durably in `data/interim/capstone_pilot/newrepo_drafts/` (git-ignored).
+- New-repo drafts (the project rules file, `README.md`, `requirements.txt`, `.gitignore`, `.gitattributes`) and `extract_capstone.sh` are kept durably in `data/interim/capstone_pilot/newrepo_drafts/` (git-ignored).
 
 ## 6. Active process
 `eval_external.py fives-run --owner-approved` (resumed). Log `data/interim/capstone_pilot/fives_run_resume.log`; the last line is `exit=<rc>`. It writes `reports/research/capstone_pilot/fives/<stem>.json`, 200 expected. It is write-once and resumable: if interrupted, rerun the same command (completed images are skipped). Expected finish ≈ 05:30 +0300.
@@ -59,7 +59,7 @@ Nothing pushed.
    - run `.venv/Scripts/python.exe scripts/research/capstone_pilot/eval_external.py fives-analyze`; it must report `status: COMPLETE`;
    - run `fives_tables.py`, then `figures.py`.
 2. **M3 demo** (GPU idle): run the CLI on HRF `12_g` and `09_dr` with `--native --gt --fov`, and on the FIVES lower-median and minimum stems from `fives_tables.md` with default scaling. Then `figures.py --demo-stems 12_g 09_dr <F_med> <F_min>`.
-3. **M1.** Write `FIVES_REPORT.md`: verdicts verbatim, Holm, AC4, exploratory results, the diagnostic, and the guard deviation. Run one Codex critic round, then commit.
+3. **M1.** Write `FIVES_REPORT.md`: verdicts verbatim, Holm, AC4, exploratory results, the diagnostic, and the guard deviation. Run one independent critic round, then commit.
 4. **M2.** Extract with `extract_capstone.sh` (`core.longpaths`) into `Projects_and_Homeworks/Retinal_Vessel_AI_Diagnostic_System/`. Copy and verify the assets, add the new-repo files and `PROVENANCE.md` (commit map), and run migration tests 1–8.
 5. **M4/M5.** Fill the report placeholders, run one critic round, finalize the README.
 6. **M6.** Write the closure handoff and the consolidated owner requests.

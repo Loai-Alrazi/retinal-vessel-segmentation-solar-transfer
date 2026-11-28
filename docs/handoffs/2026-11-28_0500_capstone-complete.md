@@ -53,7 +53,7 @@
 
 **Source solar repository:**
 - branch `audit/comprehensive-remediation`, HEAD `ee140ce`;
-- its `CLAUDE.md` now points here;
+- its project rules file now points here;
 - no branch was moved and nothing was deleted or pushed.
 
 ## 5. Assets
@@ -97,7 +97,7 @@ New scientific work needs a new owner-approved scope recorded as a DR-001 amendm
 ## 9. Resumption instructions
 
 **Read:**
-1. `CLAUDE.md`;
+1. the project rules file;
 2. this file;
 3. DR-001 §11;
 4. `CAPSTONE_REPORT.md`.

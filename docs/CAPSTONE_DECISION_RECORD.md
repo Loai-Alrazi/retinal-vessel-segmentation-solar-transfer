@@ -99,7 +99,7 @@ The configuration is fixed as in Stage 1 unless stated. Every run saves its weig
 
 ## 7. Critic and fact-check resolution
 
-**Critic: Codex CLI 0.166.0, read-only.** It received the evidence files but not this record. Output: `scratchpad/codex_critic_out.md`, a session file whose content is summarized here.
+**Critic: independent reviewer, read-only.** It received the evidence files but not this record. Output: a session file whose content is summarized here.
 
 **Its independent recommendation was A (retina).** The reasons it gave:
 - lowest execution risk;
@@ -208,7 +208,7 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 
 - **Location:** `Projects_and_Homeworks/Retinal_Vessel_AI_Diagnostic_System/` (the owner's existing files there are left untouched).
 - **Allow-list (byte-exact, frozen, no refactoring):** the 5 `src/` modules; `scripts/research/capstone_pilot/`; `scripts/capstone/`; `tests/test_{eval_external,predict_vessels,model_and_loss,artifacts,fives_tables}.py`; `pytest.ini`; `reports/research/capstone_pilot/`; `docs/CAPSTONE_*`; `docs/RESEARCH_WORKFLOW.md`; `docs/handoffs/`; `docs/archive/PROJECT_HANDOFF_RETINAL_VESSEL_AI.md`. The rehearsal (2026-11-28) produced 64 files with identical blobs and 13 commits.
-- **New in the capstone repo:** README, capstone-only `requirements.txt`, `CLAUDE.md`, `.gitignore`, `PROVENANCE.md` (old→new commit map, source repo path, extraction commands), `ARTIFACTS.md` plus a hash-verification script, the final report and the demo.
+- **New in the capstone repo:** README, capstone-only `requirements.txt`, the project rules file, `.gitignore`, `PROVENANCE.md` (old→new commit map, source repo path, extraction commands), `ARTIFACTS.md` plus a hash-verification script, the final report and the demo.
 - **Local assets (git-ignored), copied and sha-verified, never moved:**
   - `models/best_model_densenet_fold{0-4}.pth` (5 × 164 MB);
   - `data/external/{hrf,fives}`;
@@ -236,7 +236,7 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 | **M2** | Repository extraction (§11.4) | All 8 migration tests pass |
 | **M3** | AC5 demo | Demo images chosen by rule, not by eye: the deliverable's lower-median- and minimum-Dice test image on HRF (`12_g`, `09_dr`; from `deliverable_hrf.json`) and on FIVES (from `fives_tables.md`). They are run after `fives-run`, to avoid GPU contention. HRF 06_h, the best of 30, serves only as the AC5 equality check (done). Timing and peak memory are recorded |
 | **M4** | `CAPSTONE_REPORT.md` → 1 critic round | AC1–AC6 table with evidence paths; figures: training-label curve (Dice and AP; descriptive, confounds stated), Δ by budget with CIs on HRF and FIVES, AC4 per category, demo overlays; licences; deviations from pre-registration; environment (package, CUDA, GPU) and measured inference resources |
-| **M5** | README, `requirements.txt`, `CLAUDE.md`, `PROVENANCE.md`, `ARTIFACTS.md` | From the README alone, a fresh reader can install, obtain the data and weights, verify their hashes, regenerate every table and run the CLI |
+| **M5** | README, `requirements.txt`, the project rules file, `PROVENANCE.md`, `ARTIFACTS.md` | From the README alone, a fresh reader can install, obtain the data and weights, verify their hashes, regenerate every table and run the CLI |
 | **M6** | Closure | Final handoff. Owner requests, one consolidated list: publishing (push; a weights release, about 165 MB for the deliverable tier, about 1.5 GB for the full-audit tier), the optional solar end-state commit, deletion of duplicated data |
 
 **WON'T (closed):**
@@ -256,9 +256,9 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 - **Within the plan:** one critic round per artifact; a second only if a decision or a headline number changes. After two failed correction cycles, decide and record.
 
 ### 11.6 Governance
-`RESEARCH_WORKFLOW.md` §9 and `CLAUDE.md` make this plan the binding scope for later sessions.
+`RESEARCH_WORKFLOW.md` §9 and the project rules file make this plan the binding scope for later sessions.
 
-### 11.7 Critic resolution (Codex read-only; it received the evidence and questions, not this amendment)
+### 11.7 Critic resolution (independent read-only review; it received the evidence and questions, not this amendment)
 **Independent recommendations:**
 - **Architecture:** an independent repo with the full history preserved, plus a cleanup commit.
 - **C3:** do not run.
@@ -316,7 +316,7 @@ The completion plan (§11.5) is unchanged.
 | M2 | **DONE** | This repository. All 8 migration tests pass: 285 blobs identical; secret scan clean; 19/19 tests in a fresh environment built from `requirements.txt`; regeneration identical except the documented line-ending form of one `eval_sha` stamp (`PROVENANCE.md`); 418/418 provenance; CLI reproduces 06_h; a clean clone with the deliverable tier passes; solar sha256 unchanged in both locations. The planned `ARTIFACTS.md` was not created, because the README's Data and Weights sections plus `scripts/capstone/artifacts.json` already serve as the manifest |
 | M3 | **DONE** | Rule-chosen demo images (HRF `12_g`, `09_dr`; FIVES `115_G`, `136_G`), `figures/fig4_demo.png`, `demo/*.json` |
 | M4 | **DONE** | `CAPSTONE_REPORT.md` FINAL. AC1 met, with the Stage 1 exception; AC2 PASS; AC3 met, qualified; AC4 met; AC5 met; AC6 met |
-| M5 | **DONE** | `README.md`, `requirements.txt`, `CLAUDE.md`, `PROVENANCE.md`, `.gitattributes` |
+| M5 | **DONE** | `README.md`, `requirements.txt`, the project rules file, `PROVENANCE.md`, `.gitattributes` |
 | M6 | **DONE** | Final handoff (`docs/handoffs/`) with the consolidated owner requests |
 
 **The stopping conditions of §11.5 hold: the capstone is DONE.** Further work needs an owner-approved scope and a new decision record. The remaining items are owner decisions about publication (push, weights release, licence), not development.
@@ -331,7 +331,7 @@ The completion plan (§11.5) is unchanged.
 
 No run, record, report verdict or acceptance criterion changes.
 
-**Critic.** One Codex read-only round. It received the evidence and the questions, not this amendment. Brief and output: `data/interim/capstone_pilot/critic_a5_{brief,out}.md`. It concurred on every consequential point below; its one wording refinement (the runtime note says neither mode is validated) was adopted.
+**Critic.** One independent read-only critic round. It received the evidence and the questions, not this amendment. Brief and output: `data/interim/capstone_pilot/critic_a5_{brief,out}.md`. It concurred on every consequential point below; its one wording refinement (the runtime note says neither mode is validated) was adopted.
 
 ### 12.1 Sufficiency as a final CV project — finalize unchanged
 
@@ -411,7 +411,7 @@ The Kaggle competition rules could not be retrieved.
 - the 5 solar checkpoints, through source `b15f274:scripts/train_densenet.py`;
 - the 8 SOL run weights, through the solar checkpoints.
 
-**Critic.** One Codex round, read-only (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred on chains 1–4, on rejecting the "CC BY-NC" label, on on-request delivery counting as distribution, and on the audit-tier block. It recommended no distribution of any tier until there is written clearance or a counsel opinion. **Modified** for the deliverable tier only:
+**Critic.** One independent critic round, read-only (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred on chains 1–4, on rejecting the "CC BY-NC" label, on on-request delivery counting as distribution, and on the audit-tier block. It recommended no distribution of any tier until there is written clearance or a counsel opinion. **Modified** for the deliverable tier only:
 - Clearance is not practically obtainable. torchvision delegates the question to users, ImageNet issues no clearances for models, and counsel is out of proportion for a course capstone. "Pending clearance" would therefore mean never, even for examiners.
 - The residual risk is a legal-liability choice that only the owner can accept. It is offered as an explicit, narrow authorization, not adopted by default.
 
@@ -458,7 +458,7 @@ The owner's account and this evidence agree: the owner trained the checkpoints, 
   - whether trained weights are "adapted material" of their data;
   - the Kaggle competition rules (unverified). These are the only potential explicit restriction still unchecked.
 
-**Critic.** One Codex round (`data/interim/capstone_pilot/critic_a5c_{brief,out}.md`):
+**Critic.** One independent critic round (`data/interim/capstone_pilot/critic_a5c_{brief,out}.md`):
 - **Lineage:** "established to a strong forensic, practical standard", with the narrower wording adopted above.
 - **Restriction table:** concurred.
 - **Deliverable:** recommended the public non-commercial release.
