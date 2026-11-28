@@ -66,7 +66,13 @@ The weights are not in git. Their sha256 values and sources are in `scripts/caps
 | `data` | HRF archives and `FIVES.rar` | — | see Data |
 
 **Distribution (DR-001 §12.5):**
-- **`deliverable`:** to be published as a release asset of this repository, for non-commercial research and educational use, under the weights notice in Licences. Publication awaits owner approval; until then, request the files from the author. The hashes above verify any copy.
+- **`deliverable`:** published as release [`v1.0.0`](https://github.com/Loai-Alrazi/retinal-vessel-segmentation-solar-transfer/releases/tag/v1.0.0), for non-commercial research and educational use under the weights notice in Licences. Download with:
+
+  ```
+  gh release download v1.0.0 --repo Loai-Alrazi/retinal-vessel-segmentation-solar-transfer --pattern "IN_b12_r*.pth" --dir data/interim/capstone_pilot/weights
+  ```
+
+  Or download the three files from the release page into `data/interim/capstone_pilot/weights/`.
 - **`audit`:** not distributed. The SOL weights and solar checkpoints are subject to MAGFiLO's CC BY-NC terms and to Kaggle competition rules that have not been verified. The tables regenerate from the committed records without these files; only `pilot_hrf.py analyze`'s re-hash of the weights needs them.
 
 Place the files at the paths above, then:
