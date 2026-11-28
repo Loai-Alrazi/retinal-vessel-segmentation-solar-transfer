@@ -322,3 +322,65 @@ The completion plan (§11.5) is unchanged.
 **The stopping conditions of §11.5 hold: the capstone is DONE.** Further work needs an owner-approved scope and a new decision record. The remaining items are owner decisions about publication (push, weights release, licence), not development.
 
 **Owner security notice (not a capstone item).** The solar repo's root commit `b15f274` contains a Kaggle API token. The solar history must not be pushed as is, and the token should be revoked at Kaggle if it is not already.
+
+## 12. Amendment A5 — post-completion judgment and release decisions (2026-11-28, session 5)
+
+**Trigger.** The owner asked for an independent judgment on two questions:
+- whether the capstone, already DONE under §11.5, is also strong enough as a final CV project;
+- how to resolve the release decisions that §11.10 left open.
+
+No run, record, report verdict or acceptance criterion changes.
+
+**Critic.** One Codex read-only round. It received the evidence and the questions, not this amendment. Brief and output: `data/interim/capstone_pilot/critic_a5_{brief,out}.md`. It concurred on every consequential point below; its one wording refinement (the runtime note says neither mode is validated) was adopted.
+
+### 12.1 Sufficiency as a final CV project — finalize unchanged
+
+**Evidence (M):** HRF Dice 0.815 vs FIVES 0.402; no external confirmatory claim established; native resolution +25.6 pp on 98/100 paired FIVES images.
+
+**Judgment:** the capstone is finalized unchanged, as a research study. It is not a cross-camera product.
+
+**Why the project stands:** its contribution is a pre-registered, matched-decoder transfer study with an external replication (§11.3). That contribution is valid in either direction. An inconclusive replication and a large preprocessing sensitivity are reported findings, not defects of the study.
+
+**What the gap does show:** an engineering limitation of the deliverable's off-HRF default. It is disclosed in the README, in report §6.5 and §9, and now at run time (§12.2). It bars any claim of robust cross-camera use; none is made.
+
+### 12.2 The native-resolution diagnostic — no pipeline change; runtime disclosure only
+
+**What it establishes:** on one dataset at one scale ratio (s ≈ 1.62, upsampling), the FOV-diameter rule harms this model. The effect is large, nearly universal, and also appears in the threshold-free AUC.
+
+**What it does not establish:** a correct general rule.
+- Native resolution is untested at other ratios.
+- The same FOV-diameter rule applied to a DRIVE-sized image (FOV ≈ 540 px) would upsample it about 6×, and native would leave its vessels about 6× thinner than in HRF. Both are far outside the evidence.
+- HRF validation cannot discriminate between rules, because HRF sits at s = 1.
+
+**Options considered:**
+
+| Option | Verdict | Reason |
+|---|---|---|
+| Change the CLI default to native | **Rejected** | It would turn FIVES into a selection set (§9 (b), (d)), and it generalizes one ratio to all |
+| Require an explicit scale mode | **Rejected here; future work** | It breaks AC5's single command and adds no validated guidance. Suitable for a product-oriented successor |
+| New bounded study now | **Deferred** | No acceptance criterion needs it. The binding constraint is a licence-clean, untouched external set, which is scarce (§11.9). A positive result on one more set would still not give a general rule |
+| Non-behavioural runtime note | **Adopted** | `predict_vessels.py` prints a stderr note when the default rescales an image by more than 5 %. Outputs, JSON and frozen scripts are unchanged; the test suite covers the note. AC5 was re-verified: HRF 06_h Dice 0.884916369 |
+| Finalize with no change at all | Rejected | A user who skips the README would silently run a default with a known poor external result |
+
+**Future-work protocol (recorded, not authorized):**
+- **Rule selection:** choose the scale rule on development data. FIVES may serve as development data, labelled as exposed.
+- **Pre-registration:** register the rule, the paired comparison (native vs FOV-diameter vs the new rule), the primary metric (Dice, with a sign count) and the stopping rule.
+- **Test:** test once, with no retraining, on untouched, licence-checked sets covering both upsampling and downsampling regimes. Expected cost: about 10–20 GPU-min of inference; the data search dominates.
+- **Stopping:** stop if no licence-clean set exists. Never report FIVES as independent for the revised rule.
+
+### 12.3 Release decisions
+
+| Item | Decision |
+|---|---|
+| **Positioning and name** | The public repository name is `retinal-vessel-segmentation-solar-transfer`. The README and report titles are already accurate. The local folder name ("…Diagnostic_System") is not published and is left as is: renaming it would only break the solar repository's pointers. `docs/archive/README.md` marks the archived pre-selection blueprint as rejected clinical scope |
+| **Code licence** | MIT (`LICENSE`). It covers code and documentation only |
+| **Deliverable weights** | CC BY-NC 4.0, as a research artifact. They carry HRF attribution and the torchvision ImageNet-initialization provenance; no commercial right is asserted. Distributed as a release asset of the published repository, together with the sha256 values from `artifacts.json` |
+| **Audit tier** | Not distributed publicly. The SOL weights derive from checkpoints trained on MAGFiLO (CC BY-NC 4.0) under Kaggle competition terms, which have not been archived. Available on request for verification. Any later release would be CC BY-NC at most, never MIT |
+| **Security** | Release gates passed (session 5): full-history secret scan clean; weights are sha256-verified before `torch.load(weights_only=True)`. Only the solar repository's root commit holds a credential: it must never be pushed unchanged, and the owner should revoke the token |
+| **Provenance** | 418/418 hashes matched; 20/20 tests pass |
+| **Cleanup** | None needed for release. Deleting the duplicated solar-repository data and `D:/ext_repos_tmp` is optional housekeeping that needs owner approval; it does not block release |
+
+**Owner authorizations still required:**
+1. Create the remote repository and push.
+2. Publish the deliverable weights.
+3. Optional deletions.

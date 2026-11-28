@@ -63,6 +63,16 @@ def test_native_outputs_and_optional_metrics(tmp_path, monkeypatch):
     assert "metrics" not in json.loads((without_gt / "fundus.json").read_text())
 
 
+def test_default_rescaling_prints_note(tmp_path, monkeypatch, capsys):
+    image, fov, _, deliverable = inputs(tmp_path, monkeypatch)
+    rescale = lambda rgb, s: (V.P.CLAHE.apply(rgb[:, :, 1]), V.E.fov_mask(rgb), 641, s)
+    for scale, expected in ((1.62, True), (1.0, False)):
+        monkeypatch.setattr(V.E, "preprocess_fives", lambda rgb: rescale(rgb, scale))
+        V.main([str(image), "--out", str(tmp_path / "out"), "--fov", str(fov), "--device", "cpu",
+                "--tta", "none", "--deliverable", str(deliverable)])
+        assert ("rescaled by s=1.62" in capsys.readouterr().err) is expected
+
+
 def test_sha_mismatch_aborts(tmp_path, monkeypatch):
     image, _, _, deliverable = inputs(tmp_path, monkeypatch)
     value = json.loads(deliverable.read_text()); value["weights"][0]["sha256"] = "0" * 64

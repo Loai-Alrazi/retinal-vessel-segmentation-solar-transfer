@@ -65,7 +65,11 @@ The weights are not in git. Their sha256 values and sources are in `scripts/caps
 | `audit` | the 13 other run weights in the same folder, plus `models/best_model_densenet_fold{0-4}.pth` (solar checkpoints) | ≈ 1.54 GB | `pilot_hrf.py analyze` (it re-hashes all 16 run weights and the 5 checkpoints) |
 | `data` | HRF archives and `FIVES.rar` | — | see Data |
 
-Download: a weights release is pending owner approval (DR-001 §11.5 M6). Until then, request the files from the author. Place the files at the paths above, then:
+**Distribution (DR-001 §12):**
+- **`deliverable`:** to be published as a release asset of this repository under CC BY-NC 4.0, together with its sha256 values. Publication awaits owner approval; until then, request the files from the author.
+- **`audit`:** not distributed publicly, because it contains solar-derived weights (see Licences). It is available from the author for verification.
+
+Place the files at the paths above, then:
 
 ```
 python scripts/capstone/artifacts.py verify --tier deliverable     # or: audit | data | all
@@ -93,6 +97,8 @@ python scripts/capstone/predict_vessels.py path/to/fundus.png --out outputs/
 - **Default rescaling:** on FIVES this pre-registered default gave Dice 0.40.
 - **`--native`:** a DIAGNOSTIC ONLY run with `--native` gave 0.65 on 100 paired images.
 - **Why the default stays:** the protocol forbids using FIVES results to choose preprocessing (report §6.5).
+- **Neither mode is validated on other cameras.** The FIVES evidence covers one camera and one scale ratio (about 1.6×). Images much smaller than HRF, such as DRIVE at about 565 px, lie far outside it in either mode.
+- **Runtime note:** when the default rescales an image by more than 5 %, the CLI prints a note to stderr. Outputs are unchanged.
 
 **Outputs** per image: `<stem>_prob.png`, `<stem>_mask.png`, `<stem>_overlay.png` and `<stem>.json`, which holds timing, peak memory, FOV diameter, scale and threshold. With `--gt`, the JSON adds Dice, full-FOV AUC, AP and clDice, and the overlay colours TP yellow, FP red and FN blue.
 
@@ -145,8 +151,12 @@ This checks that each recorded hash matches a committed version of its script. A
 
 - **HRF:** CC BY 4.0. **FIVES:** CC BY 4.0. Neither dataset is redistributed.
 - **ImageNet DenseNet121 initialization:** torchvision's `densenet121-a639ec97.pth`, used only to initialize the IN arm for training. torchvision's code is BSD-3-Clause. The weights derive from ImageNet, whose terms allow non-commercial research and educational use.
-- **Solar checkpoints:** the owner's own models, read-only inputs. The deliverable (IN) weights do not derive from them. Release terms for the audit tier are pending an owner decision.
-- **Code:** the repository licence is pending an owner decision.
+- **Solar checkpoints:** the owner's own models, read-only inputs, trained on MAGFiLO data (CC BY-NC 4.0) for a Kaggle competition. The deliverable (IN) weights do not derive from them. They are not distributed, and neither are the SOL run weights derived from them. Any later release would require checking the MAGFiLO and competition terms and would be at most CC BY-NC; it would never fall under the code's MIT licence.
+- **Deliverable weights (`IN_b12_r{0,1,2}.pth`):**
+  - Licensed CC BY-NC 4.0, as a research artifact.
+  - They were trained on HRF (CC BY 4.0; please cite it, below), starting from torchvision's ImageNet DenseNet121 weights, for which torchvision grants no explicit licence.
+  - No commercial-use right is asserted.
+- **Code and documentation:** MIT (`LICENSE`). The 5 vendored `src/` modules are the author's own code. No third-party code is vendored; dependencies are installed from `requirements.txt` under their own licences.
 
 ## Datasets: please cite
 

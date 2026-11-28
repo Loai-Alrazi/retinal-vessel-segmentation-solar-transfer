@@ -121,7 +121,12 @@ def run_one(image_path, gt_path, fov_path, out, models, device, tta, threshold, 
         pre, diameter, scale = P.CLAHE.apply(rgb[:, :, 1]), _diameter(auto_fov), 1.0
     else:
         pre, auto_fov, diameter, scale = E.preprocess_fives(rgb)
-    fov = _read_fov(fov_path, rgb.shape[:2]) if fov_path else auto_fov
+        if abs(scale - 1.0) > 0.05:
+            print(f"note: {image_path}: rescaled by s={scale:.2f} to the HRF FOV diameter (pre-registered "
+                  "default). Accuracy on non-HRF cameras is unvalidated in either mode; on FIVES this "
+                  "default scored below --native, a diagnostic result, not a validated choice "
+                  "(CAPSTONE_REPORT.md §6.5).", file=sys.stderr)
+    fov =_read_fov(fov_path, rgb.shape[:2]) if fov_path else auto_fov
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device); torch.cuda.synchronize(device)
     started = time.perf_counter()
@@ -152,16 +157,18 @@ def run_one(image_path, gt_path, fov_path, out, models, device, tta, threshold, 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("images", metavar="IMAGE", nargs="+")
-    parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--gt", nargs="+", type=Path)
-    parser.add_argument("--fov", nargs="+", type=Path)
-    parser.add_argument("--device", default="cuda")
-    parser.add_argument("--tta", choices=("flip4", "none"), default="flip4")
-    parser.add_argument("--threshold", type=float)
-    parser.add_argument("--native", action="store_true")
+    parser.add_argument("images", metavar="IMAGE", nargs="+", help="fundus image(s)")
+    parser.add_argument("--out", required=True, type=Path, help="output folder")
+    parser.add_argument("--gt", nargs="+", type=Path, help="one vessel label per IMAGE; adds metrics")
+    parser.add_argument("--fov", nargs="+", type=Path, help="one FOV mask per IMAGE (default: auto)")
+    parser.add_argument("--device", default="cuda", help="cuda (default) or cpu")
+    parser.add_argument("--tta", choices=("flip4", "none"), default="flip4", help="test-time augmentation")
+    parser.add_argument("--threshold", type=float, help="default: the HRF-validation threshold (0.600)")
+    parser.add_argument("--native", action="store_true",
+                        help="skip the default rescaling to the HRF FOV diameter (see README)")
     parser.add_argument("--deliverable", type=Path,
-                        default=P.ROOT / "reports/research/capstone_pilot/deliverable_hrf.json")
+                        default=P.ROOT / "reports/research/capstone_pilot/deliverable_hrf.json",
+                        help="deliverable record listing the weights and their sha256")
     args = parser.parse_args(argv)
     images = [Path(path) for path in args.images]
     for name, values in (("--gt", args.gt), ("--fov", args.fov)):
