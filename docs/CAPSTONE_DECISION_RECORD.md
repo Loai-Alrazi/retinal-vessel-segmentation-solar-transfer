@@ -293,4 +293,19 @@ The report-drafting subagent cross-checked the records. Its findings, and the le
 | 5 | The ImageNet encoder weights are torchvision's `densenet121-a639ec97.pth`, not timm's. | Accept. The licence section uses this. | Wording |
 | 6 | Counts: 16 run weights, not 18; `src/` closure 611 lines; 2 new tests missing from the allow-list; regenerated outputs differ only in line endings on Windows. | Corrected in §11.4–§11.5. | Factual corrections |
 
+### 11.9 Post-FIVES decisions (2026-11-28, after `fives-analyze`)
+
+**Evidence (M):** `FIVES_REPORT.md`.
+- None of the four confirmatory claims holds (Holm p ≥ 0.29). The external test is inconclusive: between-replicate variance is an order of magnitude larger than on HRF.
+- AC4: Dice 0.4023, AUC 0.8737.
+- DIAGNOSTIC ONLY: without the FOV-diameter rescaling, Dice is 25.6 pp higher on 98/100 paired images. The overlays rule out a geometry defect.
+
+| Question | Decision | Reason |
+|---|---|---|
+| Change the deliverable or the CLI default to native resolution? | **No** | §9 (b): FIVES labels never inform preprocessing. §9 (d): a choice made after FIVES predictions exist needs a new, separately pre-registered, untouched test set. HRF validation cannot discriminate, because HRF is at s = 1 by definition. Reported as a limitation; `--native` is documented with the diagnostic as context, not as a recommendation. |
+| Add a new external set to settle the scale rule, or add replicates to sharpen the contrasts? | **No (WON'T stands)** | Neither changes any AC: AC4 is met. Clean licensed candidates are scarce (the CHASE_DB1 licence conflicts; DRIVE test is Grand Challenge only). It would reopen development after the plan's stopping point. Recorded as future work. |
+| Does the capstone remain sufficient (§11.3)? | **Yes** | The pre-registered design is valid in either direction. Inconclusive external replication and a preprocessing-sensitivity finding are reportable results, and both are documented. |
+
+The completion plan (§11.5) is unchanged.
+
 **Owner security notice (not a capstone item).** The solar repo's root commit `b15f274` contains a Kaggle API token. The solar history must not be pushed as is, and the token should be revoked at Kaggle if it is not already.
