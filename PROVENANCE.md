@@ -4,7 +4,9 @@ This repository was extracted on 2026-11-28 from the owner's solar-filament proj
 
 ## How it was extracted
 
-`git filter-repo --paths-from-file` was run on a fresh `--no-local` clone, with a path allow-list (below). Every file is byte-identical to its source version: 285 blobs compared, all equal. Commit dates, authors, messages and order are preserved, so the order in which pre-registrations and results were committed remains visible here. Only the commit hashes changed; the map below links them to the source repository, which is kept unchanged as the hash-level anchor.
+`git filter-repo --paths-from-file` was run on a fresh `--no-local` clone, with a path allow-list (below). Every file is byte-identical to its source version: 285 blobs compared, all equal. At extraction, commit dates, authors, messages and order were preserved, so the order in which pre-registrations and results were committed remains visible here. Only the commit hashes changed; the map below links them to the source repository, which is kept unchanged as the hash-level anchor.
+
+**Later rewrite.** The commit messages were rewritten on 2026-11-28, after publication: AI co-author trailers and AI product names were removed. Dates, authors, committers, order and every file's content stayed identical. See "History rewrite" at the end of this file. The commit IDs below are the post-rewrite IDs.
 
 **Allow-list:**
 

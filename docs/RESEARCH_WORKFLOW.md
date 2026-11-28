@@ -47,7 +47,7 @@ The lead challenges its own assumptions and any instructions given to it. If evi
 3. **Minor findings** go to the limitations list. They do not reopen work.
 4. **Stop criterion.** Work is final when no consequential finding is still open. Unresolvable disagreements are recorded with both positions and the lead's reasoned choice.
 
-## 4. External recommendations (ChatGPT, other reviewers)
+## 4. External recommendations (external AI assistants consulted by the owner, other reviewers)
 
 They are hypotheses, triaged with the same accept/modify/reject table as in §3. Changes are implemented only if they materially improve:
 - correctness;

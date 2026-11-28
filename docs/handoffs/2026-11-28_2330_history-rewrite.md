@@ -24,22 +24,43 @@
   - CLI on HRF 06_h: Dice 0.884916369.
 - **Working repository:** synced; `artifacts.py verify --tier all` 31/31.
 
-## 3. Backup and rollback
+## 3. Backup and rollback (procedure corrected 2026-11-28, closure audit)
 - **Backup:** `Projects_and_Homeworks/_repo_backups/retinal_pre_rewrite_20261128/`, containing:
   - `repo.git` (mirror);
-  - `repo_all.bundle` (verified);
-  - the ref and commit-metadata listings.
-- **Remote rollback**, from `repo.git`:
+  - `repo_all.bundle`;
+  - `remote_refs_before.txt` and `commits_before.txt`.
+- **Pre-rewrite targets:**
+  - `main` = `0c983dc27fa042df7d0c784d29890d99565bc4a8`;
+  - `v1.0.0` = `ef41fce23e63e587689ecc0cdf17f4c7137386d4`.
+- **Effect of a rollback:** it discards every commit made after the rewrite, from `f86142d` up to the current `main`. A `v1.0.1` tag, if one exists, keeps pointing at the post-rewrite history. Remove it, or its release, separately if you want a full rollback.
 
-  ```
-  git push --force-with-lease=refs/heads/main:<f86142d full sha> --force-with-lease=refs/tags/v1.0.0:<05b2fae full sha> https://github.com/Loai-Alrazi/retinal-vessel-segmentation-solar-transfer.git 0c983dc27fa042df7d0c784d29890d99565bc4a8:refs/heads/main ef41fce23e63e587689ecc0cdf17f4c7137386d4:refs/tags/v1.0.0
-  ```
+**Remote rollback.** Run from the backup folder and stop at any failed check:
 
-- **Local rollback:**
+```
+cd Projects_and_Homeworks/_repo_backups/retinal_pre_rewrite_20261128/repo.git
+URL=https://github.com/Loai-Alrazi/retinal-vessel-segmentation-solar-transfer.git
+OLD_MAIN=0c983dc27fa042df7d0c784d29890d99565bc4a8
+OLD_TAG=ef41fce23e63e587689ecc0cdf17f4c7137386d4
+git bundle verify ../repo_all.bundle                                  # 1. backup intact
+git cat-file -e $OLD_MAIN^{commit} && git cat-file -e $OLD_TAG^{commit}  # 2. targets present
+MAIN_NOW=$(git ls-remote $URL refs/heads/main | cut -f1)              # 3. read the live refs
+TAG_NOW=$(git ls-remote $URL refs/tags/v1.0.0 | cut -f1)
+echo "main=$MAIN_NOW v1.0.0=$TAG_NOW"                                 #    check: v1.0.0 must be 05b2faeb573043d110716ec4d4a5f2e529dfdd38;
+                                                                      #    main must be the commit you expect (git log on a fresh fetch)
+git push --force-with-lease=refs/heads/main:$MAIN_NOW          --force-with-lease=refs/tags/v1.0.0:$TAG_NOW          $URL $OLD_MAIN:refs/heads/main $OLD_TAG:refs/tags/v1.0.0      # 4. leases = the values just read
+git ls-remote $URL refs/heads/main refs/tags/v1.0.0                   # 5. confirm
+```
 
-  ```
-  git fetch <backup>/repo_all.bundle main:refs/backup/main && git reset --hard refs/backup/main
-  ```
+If anyone pushes between steps 3 and 4, the lease rejects the push. Re-read and re-check before retrying.
+
+**Local rollback** (working repository; ignored `data/`, `models/` and `.venv` are untouched):
+
+```
+git status --porcelain            # must print nothing tracked
+git fetch <backup>/repo_all.bundle main:refs/backup/main
+git rev-parse refs/backup/main    # must equal OLD_MAIN
+git reset --hard refs/backup/main
+```
 
 ## 4. Remaining references and limits
 - **Old commits:** the pre-rewrite commits can remain retrievable on GitHub by SHA until GitHub garbage-collects them, and in any earlier clone.
@@ -51,3 +72,23 @@
 
 ## 6. Active processes and next step
 None. The capstone is DONE and published.
+
+## 7. Closure audit (2026-11-28)
+
+**AI product references, by location** (pattern `claude|codex|chatgpt|anthropic|openai`):
+
+| Location | Status |
+|---|---|
+| Current tree (`main`) | **0**, after the closure-audit commit. The last one, "ChatGPT" in the workflow §4 heading, became "external AI assistants consulted by the owner" |
+| Commit messages (all refs) | **0** |
+| Release snapshot `v1.0.0` (`05b2fae`, the tree of the original publication) | **Contains them:** `CLAUDE.md` plus 61 lines in 16 documentation files. It is kept as the historical release; its weights are the distributed weights |
+| Release snapshot `v1.0.1` (documentation-only, from the corrected `main`) | **0** |
+| Historical file contents (older commit trees) | **Contain them** in 34 of 38 commits. Kept by design: those trees are byte-identical to the original, and rewriting them would alter pre-registration-era records |
+
+**AI-assistance disclosure.** Truthful disclosure is kept in the README's "AI assistance" section and in the `Assisted-by: AI coding assistant` commit trailers.
+
+**Corrections in this audit:**
+- PROVENANCE separates the original extraction (messages preserved) from the later message-only rewrite;
+- the rollback procedure (§3) uses live remote refs with explicit checks.
+
+**Scientific evidence unchanged.** Code, specifications, run records, tables, weights and the hash manifest are byte-identical to `v1.0.0`.
