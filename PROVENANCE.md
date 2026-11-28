@@ -77,3 +77,11 @@ The Stage 1 (b1) records predate the `script_sha` field. Their code identity res
 ## Local assets
 
 The git-ignored weights, solar checkpoints and dataset archives were copied, not moved, from the source repository. Their sha256 values are in `scripts/capstone/artifacts.json`; check them with `python scripts/capstone/artifacts.py verify --tier all`. The solar checkpoints `models/best_model_densenet_fold{0-4}.pth` are read-only inputs, with sha256 prefixes `6c1fe730`, `a9e73f79`, `2882b52b`, `91ac4608` and `c2b55344`.
+
+## Regenerating outputs (migration check, 2026-11-28)
+
+In this repository, the following were regenerated and compared with the committed versions:
+- `c1c2_tables.py`, `fives_tables.py` and `pilot_hrf.py analyze`: no difference.
+- `eval_external.py fives-analyze`: one difference, the `eval_sha` stamp in `fives_summary.json`.
+
+That stamp records the hash of the script that ran the analysis. The committed summary was written from a working copy with CRLF line endings (`b7a7ef8fabd3d377`). A fresh checkout here has LF endings (`4b4b8018614bdde4`), which is the same committed script in its LF form. Every value in the file is identical. The committed version is kept.

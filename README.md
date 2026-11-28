@@ -117,7 +117,7 @@ Each step rewrites a committed file. Check it with `git diff --exit-code reports
 
 All paths are under `reports/research/capstone_pilot/`.
 
-**Line endings.** Git stores text with LF line endings, and `.gitattributes` (`* text=auto`) compares the working tree after normalization. A regenerated output therefore shows no diff on any OS, even though Python on Windows writes CRLF.
+**Line endings.** Git stores text with LF line endings, and `.gitattributes` (`* text=auto`) compares the working tree after normalization. A regenerated output therefore shows no diff on any OS, even though Python on Windows writes CRLF. One exception: `fives-analyze` stamps the analysing script's hash into `fives_summary.json`. In a fresh checkout that stamp is the LF form of the same script, so it differs from the committed CRLF-form stamp, while every value is identical (`PROVENANCE.md`).
 
 **Not rerun.** Training (`pilot_hrf.py run`), the AC2 scoring (`eval_external.py deliverable`) and `fives-run` are completed, write-once runs and are not part of reproduction. HRF test was scored once; rerunning them would create post-hoc results.
 
