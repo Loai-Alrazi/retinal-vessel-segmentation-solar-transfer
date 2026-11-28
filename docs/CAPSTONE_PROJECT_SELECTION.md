@@ -18,7 +18,7 @@ Date: 2026-11-27. Research and planning only: no training was run, no model was 
 
 **Who verified what**
 - Local facts: measured on this machine, on branch `audit/comprehensive-remediation`. GitHub `origin/main` is still the first commit `b15f274`, so the remote does not reflect this work.
-- Third-party code: read directly. An independent read-only review was run; its inferred items were then re-checked by us (§8).
+- Third-party code: read directly. An AI-assisted read-only review was run; its inferred items were then re-checked by us (§8).
 
 ---
 
@@ -192,7 +192,7 @@ Repo facts (V):
 - A MONAI U-Net (16–256 channels, 2 residual units) with **3-channel RGB** input and 1.63 M params (counted).
 - Weights are included in the repo.
 
-| Aspect | Verified behaviour (file:line from the independent review, re-checked) |
+| Aspect | Verified behaviour (file:line from the AI-assisted review, re-checked) |
 |---|---|
 | Split | Unsorted `glob` for images and for labels, independently: the first 10 train, the last 10 validate. Pairing and split depend on filesystem order. The DRIVE test set is unused (`train.py:25-36`) |
 | Preprocessing / augmentation | Resized to 512² (aspect distorted), /255. **No augmentation** (`dataloader.py:83-116`, `train.py:28-33`) |
@@ -275,7 +275,7 @@ These values were read from a garbled PDF table; re-check them before citing.
 
 ## 4. Component-level reuse and compatibility
 
-### 4.1 Reuse map (classification cross-checked with the independent review)
+### 4.1 Reuse map (classification cross-checked with the AI-assisted review)
 
 | Component | Retina | ARCADE | Note |
 |---|---|---|---|
@@ -294,7 +294,7 @@ These values were read from a garbled PDF table; re-check them before citing.
 | Official solar PQ | Not applicable | Use one-to-one PQ per class (`panoptic_quality.py`) | |
 | B1 protocol (identical crops per seed, run binding, clustered paired bootstrap, gates) | **Reused, the core of the study** | Same | Cluster = image (no dates) |
 
-### 4.2 Our soft-clDice vs the reference `jocpae/clDice` (V, both sources read; the independent review concurs)
+### 4.2 Our soft-clDice vs the reference `jocpae/clDice` (V, both sources read; the AI-assisted review concurs)
 
 | Aspect | Ours | Reference | Effect |
 |---|---|---|---|
@@ -431,7 +431,7 @@ flowchart LR
 - FIVES licence.
 - Titles and abstracts of LIOT and Kukačka et al.
 
-**Independent review (read-only, not given our conclusions):**
+**AI-assisted review (read-only, not given our conclusions):**
 - DIAG audit with file:line references.
 - Reuse classification.
 - clDice comparison.

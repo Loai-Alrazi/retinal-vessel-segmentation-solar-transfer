@@ -16,7 +16,7 @@
 - `reports/research/capstone_pilot/C1_C2_SPEC.md`, including §11 (A2).
 - `reports/research/capstone_pilot/FIVES_SPEC.md`, including §7 (A2) and **§8 (A3)**.
 
-**Results** (`reports/research/capstone_pilot/C1_C2_REPORT.md`, final after one independent critic round):
+**Results** (`reports/research/capstone_pilot/C1_C2_REPORT.md`, final after one AI-assisted critic round):
 
 | Contrast | Δ Dice (SOL − IN) | CI95 crossed bootstrap | CI95 replicate t | Reps > 0 | Verdict |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@
 - **L4, AC2 aggregation:** primary is the mean of per-image values; pooled is also reported. LWNet's convention remains UNVERIFIED (fetch blocked).
 
 **Code:**
-- **`scripts/research/capstone_pilot/eval_external.py`** (`dced148`, A3 additions in `9ceaa79`). Subcommands: `deliverable`, `fives-check`, `fives-bench`, `fives-run --owner-approved`, `fives-analyze`. Implemented by delegation from the lead's spec and reviewed by the lead, with these lead fixes:
+- **`scripts/research/capstone_pilot/eval_external.py`** (`dced148`, A3 additions in `9ceaa79`). Subcommands: `deliverable`, `fives-check`, `fives-bench`, `fives-run --owner-approved`, `fives-analyze`. Implemented by an AI coding assistant from the lead's spec and reviewed by the lead, with these lead fixes:
   - an alpha-safe label reader plus a format guard;
   - the deliverable reuses resident models;
   - the bench mirrors run residency and times metric cost.
@@ -145,7 +145,7 @@ None.
    - the native-resolution diagnostic labelled DIAGNOSTIC ONLY;
    - **no transfer claim from AC4 numbers** (A2 item 2).
 
-   Then one independent critic round, then commit.
+   Then one AI-assisted critic round, then commit.
 4. **AC5 demo:** run `predict_vessels.py` on, e.g., HRF `06_h` with `--gt`/`--fov` (outputs under `reports/research/capstone_pilot/demo/`), plus one FIVES test image *after* `fives-run`. Check the 6 GB GPU fit and the timing.
 5. **Final capstone report** covering AC1–AC6, with figures:
    - the training-label curve with both readouts, Dice and AP;
@@ -167,6 +167,6 @@ None.
 - the C1/C2 critic round (final, no open consequential finding);
 - `deliverable` (write-once; HRF test scored once);
 - `fives-check` and `fives-bench`;
-- the independent reviews of `eval_external.py` and `predict_vessels.py`.
+- the AI-assisted reviews of `eval_external.py` and `predict_vessels.py`.
 
 **Never rerun a completed run.** Do not open any FIVES label outside `fives-run`.

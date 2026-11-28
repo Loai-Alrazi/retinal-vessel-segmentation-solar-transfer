@@ -26,9 +26,9 @@ The lead challenges its own assumptions and any instructions given to it. If evi
 | Role | Default executor | Use when | Output |
 |---|---|---|---|
 | Researcher | `general-purpose` subagent (web) | Narrow, decision-relevant facts from primary sources | ≤ 500 words; each item tagged VERIFIED or UNVERIFIED, with a URL |
-| Implementer | Lead inline, or a delegated code assistant for well-specified code over about 50 lines | A spec exists and the acceptance tests are clear | A diff, which the lead reviews before keeping it |
-| Critic | **An independent read-only reviewer** (a different model family) gives independent criticism. | Before a consequential decision, or before results that would be expensive to redo | ≤ 500 words: its own recommendation, the flaws it found, each rated consequential or minor |
-| Verifier | An independent read-only reviewer, or a script | Checking code or a method against its spec, before GPU time is spent | Pass/fail per item, with `file:line` |
+| Implementer | Lead inline, or an AI coding assistant for well-specified code over about 50 lines | A spec exists and the acceptance tests are clear | A diff, which the lead reviews before keeping it |
+| Critic | **An AI reviewer, read-only** (a different model family from the lead) gives independent criticism. | Before a consequential decision, or before results that would be expensive to redo | ≤ 500 words: its own recommendation, the flaws it found, each rated consequential or minor |
+| Verifier | An AI reviewer (read-only), or a script | Checking code or a method against its spec, before GPU time is spent | Pass/fail per item, with `file:line` |
 
 **Delegation rules:**
 - Delegate only when it materially improves quality or saves the lead's context. A lookup of 2–3 tool calls is done inline.

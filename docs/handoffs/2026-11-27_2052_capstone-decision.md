@@ -15,7 +15,7 @@
 > How much annotation does native-resolution vessel segmentation need, and does solar-filament pretraining reduce it?
 
 - ARCADE is not pursued.
-- The independent critic **concurred**, reaching A on its own.
+- The AI-assisted critic **concurred**, reaching A on its own.
 
 **Records it supersedes:**
 - the conditional decision tree in `docs/CAPSTONE_DECISION_MEMO.md` §7;
@@ -94,7 +94,7 @@ The owner should decide whether to commit them. Committing needs approval.
 
 ## 6. Active processes
 
-None. Stage 1 (task `blgreh7jx`) and the independent critic (`bv7b06m5d`) have finished.
+None. Stage 1 (task `blgreh7jx`) and the AI-assisted critic (`bv7b06m5d`) have finished.
 
 The fact-check subagent was still running when this was written. Its result arrives only in session 99ef9c96. If that session ended first, see §7 item 3.
 
@@ -140,13 +140,13 @@ The lead still prefers retina in that case, on cost and reliability. The owner m
 6. Leave Stage 1 records and their analysis untouched. The new runs use new names, for example `IN_w16_r{r}`.
 
 **Then:**
-- one independent read-only verification of the diff, as in workflow §2;
+- one AI-assisted read-only verification of the diff, as in workflow §2;
 - `bench` for cost;
 - **ask the owner for approval of C1 (≈ 1.1 GPU-h) and C2 (≈ 1.2 GPU-h)**;
 - run C1, then `analyze`.
 
 **Acceptance for this step:**
-- the diff passes independent verification with no consequential issue still open;
+- the diff passes AI-assisted verification with no consequential issue still open;
 - the Stage 1 analysis reproduces exactly (rerun `analyze`, then compare `summary.json`);
 - the C1 pre-registration section is added to `STAGE1_REPORT.md` or to a new `C1_SPEC.md` **before** any run.
 

@@ -19,7 +19,7 @@ The capstone stays **DONE**. DR-001 **§12.4** resolves weight redistribution: n
 
 **The audit block.** The SOL weights and solar checkpoints are additionally blocked by MAGFiLO's CC BY-NC licence and by Kaggle competition rules that have not been verified.
 
-**Critic.** One independent critic round (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred, except that it wanted no evaluator sharing without clearance; that point was modified, with the reasons recorded in §12.4.
+**Critic.** One AI-assisted critic round (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred, except that it wanted no evaluator sharing without clearance; that point was modified, with the reasons recorded in §12.4.
 
 ## 2. Verification
 - Tests: 20/20 pass.

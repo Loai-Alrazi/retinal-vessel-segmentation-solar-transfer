@@ -130,4 +130,4 @@ No scoring rule, model, threshold, subset or image set was changed.
 
 ## 9. Critic round
 
-There was one independent read-only critic round, covering this report and `CAPSTONE_REPORT.md`; resolutions are in `CAPSTONE_REPORT.md` §13. Here they changed the diagnostic CIs to the generated values (§5), the overlay and reproduction wording (§5–§6), the guard-timing wording (§7), and the untested-effect wording for the contrasts (§5).
+There was one AI-assisted read-only critic round, covering this report and `CAPSTONE_REPORT.md`; resolutions are in `CAPSTONE_REPORT.md` §13. Here they changed the diagnostic CIs to the generated values (§5), the overlay and reproduction wording (§5–§6), the guard-timing wording (§7), and the untested-effect wording for the contrasts (§5).

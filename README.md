@@ -1,7 +1,7 @@
 # Retinal vessel segmentation with solar-filament transfer: a pre-registered study
 
 - **Question.** Can a DenseNet121 encoder pretrained on solar-filament segmentation (SOL) replace an ImageNet encoder (IN) for retinal vessel segmentation? Tested on HRF at three training-label budgets, with a matched decoder and paired replicates.
-- **HRF results.** SOL was HARMFUL at a 1/16-image window (Δ Dice −6.22 pp), NOT SUPPORTED at 1 image (+0.17 pp), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) at 12 images (+0.02 pp). The deliverable (IN ensemble, flip4) passed AC2: Dice 0.8149, full-FOV AUC 0.9847.
+- **HRF results.** SOL was HARMFUL at a 1/16-image window (Δ Dice −6.22 pp), NOT SUPPORTED at 1 image (+0.17 pp; an exploratory pilot, not commit-evidenced as pre-registered), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) at 12 images (+0.02 pp). The deliverable (IN ensemble, flip4) passed AC2: Dice 0.8149, full-FOV AUC 0.9847.
 - **FIVES (external, 200 images, no retraining).**
   - None of the four pre-registered external claims was confirmed (Holm p ≥ 0.29), so the external test is inconclusive.
   - The deliverable reached Dice 0.402 and full-FOV AUC 0.874, far below its HRF result.
@@ -152,6 +152,13 @@ python scripts/capstone/check_provenance.py
 This checks that each recorded hash matches a committed version of its script. At the end of the study it matched 418/418 recorded hashes.
 
 `PROVENANCE.md` maps this repository's commits to the source (solar) repository. This history was extracted with `git filter-repo`, which keeps commit dates and order, so the pre-registration timeline is preserved. `.gitattributes` (`*.py -text`) checks scripts out byte-for-byte, so a fresh clone's `pilot_hrf.py` hashes to the `script_sha` in the records. Some records were written by a script whose working copy had CRLF line endings, so `check_provenance.py` accepts either line-ending form of a committed version and reports which one matched.
+
+## AI assistance
+
+This project was developed with AI assistance, under the author's direction:
+- **Who did what.** AI assistants planned, implemented, analysed and documented the work. The role called "lead" in the project documents was performed by an AI assistant. The author approved resources, data use and publication.
+- **What the reviews were.** The "critic", "review" and "verification" rounds cited in the reports and the decision record were performed by AI models, read-only and without the lead's conclusions. They are not independent human peer reviews.
+- **How results are checked.** Every reported number is regenerated from the run records, and every record is bound to the exact script that wrote it (see Provenance).
 
 ## Licences
 

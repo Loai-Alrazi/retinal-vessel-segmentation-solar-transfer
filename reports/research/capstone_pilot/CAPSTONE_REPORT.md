@@ -16,7 +16,7 @@ Operationally (`C1_C2_SPEC.md` §1): at each training-label budget, does SOL bea
 
 ## 2. Contribution and its scope
 
-- **Contribution.** A pre-registered transfer study: at each label budget, one matched-decoder, paired-seed protocol compares IN with SOL (DR-001 §4), with a pre-registered external replication on FIVES.
+- **Contribution.** A transfer study in which one matched-decoder, paired-seed protocol compares IN with SOL at each label budget (DR-001 §4). It was pre-registered for the 1/16-window and 12-image budgets and for the external replication on FIVES; the 1-image budget was an exploratory pilot whose pre-registration has no commit evidence (§5).
 - **Novel element.** The source domain: a real, non-medical curvilinear domain (solar filaments). We found no prior work using solar filaments as a pretraining source (DR-001 §7 fact-check; absence cannot be proven).
 - **Not claimed as novel.** Label-efficient vessel segmentation (ESRVS, YoloCurvSeg, Lahiri 2018) and synthetic or fractal curvilinear pretraining (FreeCOS, YoloCurvSeg) already exist; the training-label curve is context, not the claim.
 - **Scope.** Claims hold under one shared recipe (one learning rate, normalisation and schedule) and one sampling recipe, in which solar fold, seeds and training image vary together as one replicate effect (DR-001 §7 items 3–4). No state-of-the-art claim; no clinical claim.
@@ -102,7 +102,7 @@ Commit times are git author times (+0300); run times come from the records and h
 - The FIVES protocol was committed before any FIVES data was viewed. A3 was committed after the HRF results and before the first FIVES test prediction.
 - **Stage 1's rule is not evidenced by git.** No commit predates the Stage 1 results; their pre-result status rests on `STAGE1_REPORT.md` and the decision memo.
 
-**Governance.** `analyze` aborts on any pairing mismatch; deliverable and FIVES outputs are write-once; DR-001 (§7), the C1/C2 report (§11) and A4 (§11.7) each had one independent read-only critic round. Every run record carries the sha256 of its script's bytes: `check_provenance.py` matched 54/54 recorded hashes at commit `524a7f9` and 134/134 when this draft was written, with FIVES records still accumulating (M). Stage 1 records predate the `script_sha` field and carry only initialisation and plan hashes.
+**Governance.** `analyze` aborts on any pairing mismatch; deliverable and FIVES outputs are write-once; DR-001 (§7), the C1/C2 report (§11) and A4 (§11.7) each had one AI-assisted read-only critic round. Every run record carries the sha256 of its script's bytes: `check_provenance.py` matched 54/54 recorded hashes at commit `524a7f9` and 134/134 when this draft was written, with FIVES records still accumulating (M). Stage 1 records predate the `script_sha` field and carry only initialisation and plan hashes.
 
 ## 6. Results
 
@@ -251,7 +251,7 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 | AC3 | Transfer tested at ≥ 3 budgets with the pre-registered rule; verdict stated even if null | **MET, qualified**: w16 HARMFUL, b1 NOT SUPPORTED, b12 NOT SUPPORTED / NON-INFERIOR, all under the same rule. w16 and b12 have commit-evidenced pre-registration. b1 is a Stage 1 pilot: its rule predates its results according to `STAGE1_REPORT.md`, but no timestamped commit can verify that (§5) | `capstone_summary.json`, `summary.json`, `C1_C2_REPORT.md` §3 |
 | AC4 | External test on a second dataset, no retraining | **MET** (reported once, no retraining, no pass mark): Dice 0.4023, AUC 0.8737 overall; the confirmatory family is inconclusive | `fives_summary.json`, `fives_tables.md`, `FIVES_REPORT.md` |
 | AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET**: about 10 s per image on HRF and 15.3 s on FIVES, peak 2.0 GB; demo images chosen by rule; the CLI reproduces each record's Dice, clDice and full-FOV AUC exactly | `demo/*.json`, `figures/fig4_demo.png` |
-| AC6 | Limitations, data licences and all deviations documented | **MET**: §9–§11, after one independent critic round with no open consequential finding (§13) | this file, `FIVES_REPORT.md` |
+| AC6 | Limitations, data licences and all deviations documented | **MET**: §9–§11, after one AI-assisted critic round with no open consequential finding (§13) | this file, `FIVES_REPORT.md` |
 
 ## 9. Limitations
 
@@ -306,7 +306,7 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 
 See the capstone repository's `README.md`: installation, data from official sources, weight hash verification, regeneration of every table and figure, the CLI, and the provenance check (`PROVENANCE.md`).
 
-## 13. Critic round (workflow §3; independent read-only review)
+## 13. Critic round (workflow §3; AI-assisted, read-only)
 
 The critic first wrote its own reading of the FIVES evidence. It matched every verdict, and it judged both the guard amendment and the decision not to change the CLI default correct. It then audited this report and `FIVES_REPORT.md` against the records. Every principal verdict, effect, CI, p-value and AC2/AC4 value matched.
 

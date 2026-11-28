@@ -99,7 +99,7 @@ The configuration is fixed as in Stage 1 unless stated. Every run saves its weig
 
 ## 7. Critic and fact-check resolution
 
-**Critic: independent reviewer, read-only.** It received the evidence files but not this record. Output: a session file whose content is summarized here.
+**Critic: AI reviewer, read-only.** It received the evidence files but not this record. Output: a session file whose content is summarized here.
 
 **Its independent recommendation was A (retina).** The reasons it gave:
 - lowest execution risk;
@@ -258,7 +258,7 @@ The trigger is met, but C3 informs no AC, deliverable or FIVES choice, and AC3 i
 ### 11.6 Governance
 `RESEARCH_WORKFLOW.md` §9 and the project rules file make this plan the binding scope for later sessions.
 
-### 11.7 Critic resolution (independent read-only review; it received the evidence and questions, not this amendment)
+### 11.7 Critic resolution (AI-assisted read-only review; it received the evidence and questions, not this amendment)
 **Independent recommendations:**
 - **Architecture:** an independent repo with the full history preserved, plus a cleanup commit.
 - **C3:** do not run.
@@ -331,7 +331,7 @@ The completion plan (§11.5) is unchanged.
 
 No run, record, report verdict or acceptance criterion changes.
 
-**Critic.** One independent read-only critic round. It received the evidence and the questions, not this amendment. Brief and output: `data/interim/capstone_pilot/critic_a5_{brief,out}.md`. It concurred on every consequential point below; its one wording refinement (the runtime note says neither mode is validated) was adopted.
+**Critic.** One AI-assisted read-only critic round. It received the evidence and the questions, not this amendment. Brief and output: `data/interim/capstone_pilot/critic_a5_{brief,out}.md`. It concurred on every consequential point below; its one wording refinement (the runtime note says neither mode is validated) was adopted.
 
 ### 12.1 Sufficiency as a final CV project — finalize unchanged
 
@@ -411,7 +411,7 @@ The Kaggle competition rules could not be retrieved.
 - the 5 solar checkpoints, through source `b15f274:scripts/train_densenet.py`;
 - the 8 SOL run weights, through the solar checkpoints.
 
-**Critic.** One independent critic round, read-only (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred on chains 1–4, on rejecting the "CC BY-NC" label, on on-request delivery counting as distribution, and on the audit-tier block. It recommended no distribution of any tier until there is written clearance or a counsel opinion. **Modified** for the deliverable tier only:
+**Critic.** One AI-assisted critic round, read-only (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred on chains 1–4, on rejecting the "CC BY-NC" label, on on-request delivery counting as distribution, and on the audit-tier block. It recommended no distribution of any tier until there is written clearance or a counsel opinion. **Modified** for the deliverable tier only:
 - Clearance is not practically obtainable. torchvision delegates the question to users, ImageNet issues no clearances for models, and counsel is out of proportion for a course capstone. "Pending clearance" would therefore mean never, even for examiners.
 - The residual risk is a legal-liability choice that only the owner can accept. It is offered as an explicit, narrow authorization, not adopted by default.
 
@@ -458,7 +458,7 @@ The owner's account and this evidence agree: the owner trained the checkpoints, 
   - whether trained weights are "adapted material" of their data;
   - the Kaggle competition rules (unverified). These are the only potential explicit restriction still unchecked.
 
-**Critic.** One independent critic round (`data/interim/capstone_pilot/critic_a5c_{brief,out}.md`):
+**Critic.** One AI-assisted critic round (`data/interim/capstone_pilot/critic_a5c_{brief,out}.md`):
 - **Lineage:** "established to a strong forensic, practical standard", with the narrower wording adopted above.
 - **Restriction table:** concurred.
 - **Deliverable:** recommended the public non-commercial release.
