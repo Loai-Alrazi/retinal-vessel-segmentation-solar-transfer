@@ -1,6 +1,6 @@
 # Retinal vessel segmentation with solar-filament transfer: a pre-registered study
 
-**Status:** final candidate, 2026-11-28 (session 4), pending one critic round. FIVES details are in `FIVES_REPORT.md`.
+**Status:** FINAL, 2026-11-28 (session 4). The critic round is resolved (§13). FIVES details are in `FIVES_REPORT.md`. Commit hashes cited here refer to the source repository; `PROVENANCE.md` maps them.
 **Labels:** **M** = measured, from the run records; **H** = hypothesis, not tested.
 **Sources:** DR-001 (`docs/CAPSTONE_DECISION_RECORD.md`), `C1_C2_SPEC.md`, `STAGE1_REPORT.md`, `C1_C2_REPORT.md`, `c1c2_tables.md`, `FIVES_SPEC.md`, `deliverable_hrf.json`, `demo/06_h.json`; paths relative to `reports/research/capstone_pilot/` unless stated.
 

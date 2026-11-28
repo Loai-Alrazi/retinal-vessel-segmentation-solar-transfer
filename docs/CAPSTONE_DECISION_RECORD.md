@@ -308,4 +308,17 @@ The report-drafting subagent cross-checked the records. Its findings, and the le
 
 The completion plan (§11.5) is unchanged.
 
+### 11.10 Completion status (2026-11-28, end of session 4)
+
+| ID | Status | Evidence |
+|---|---|---|
+| M1 | **DONE** | `FIVES_REPORT.md`; `fives_summary.json` COMPLETE; one critic round, resolved (`CAPSTONE_REPORT.md` §13) |
+| M2 | **DONE** | This repository. All 8 migration tests pass: 285 blobs identical; secret scan clean; 19/19 tests in a fresh environment built from `requirements.txt`; regeneration identical except the documented line-ending form of one `eval_sha` stamp (`PROVENANCE.md`); 418/418 provenance; CLI reproduces 06_h; a clean clone with the deliverable tier passes; solar sha256 unchanged in both locations. The planned `ARTIFACTS.md` was not created, because the README's Data and Weights sections plus `scripts/capstone/artifacts.json` already serve as the manifest |
+| M3 | **DONE** | Rule-chosen demo images (HRF `12_g`, `09_dr`; FIVES `115_G`, `136_G`), `figures/fig4_demo.png`, `demo/*.json` |
+| M4 | **DONE** | `CAPSTONE_REPORT.md` FINAL. AC1 met, with the Stage 1 exception; AC2 PASS; AC3 met, qualified; AC4 met; AC5 met; AC6 met |
+| M5 | **DONE** | `README.md`, `requirements.txt`, `CLAUDE.md`, `PROVENANCE.md`, `.gitattributes` |
+| M6 | **DONE** | Final handoff (`docs/handoffs/`) with the consolidated owner requests |
+
+**The stopping conditions of §11.5 hold: the capstone is DONE.** Further work needs an owner-approved scope and a new decision record. The remaining items are owner decisions about publication (push, weights release, licence), not development.
+
 **Owner security notice (not a capstone item).** The solar repo's root commit `b15f274` contains a Kaggle API token. The solar history must not be pushed as is, and the token should be revoked at Kaggle if it is not already.
