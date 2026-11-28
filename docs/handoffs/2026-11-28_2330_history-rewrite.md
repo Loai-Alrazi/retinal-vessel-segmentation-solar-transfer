@@ -75,14 +75,14 @@ None. The capstone is DONE and published.
 
 ## 7. Closure audit (2026-11-28)
 
-**AI product references, by location** (pattern `claude|codex|chatgpt|anthropic|openai`):
+**AI product references, by location** (a case-insensitive search for the names of the AI products and vendors involved):
 
 | Location | Status |
 |---|---|
 | Current tree (`main`) | **0**, after the closure-audit commit. The last one, "ChatGPT" in the workflow §4 heading, became "external AI assistants consulted by the owner" |
 | Commit messages (all refs) | **0** |
 | Release snapshot `v1.0.0` (`05b2fae`, the tree of the original publication) | **Contains them:** `CLAUDE.md` plus 61 lines in 16 documentation files. It is kept as the historical release; its weights are the distributed weights |
-| Release snapshot `v1.0.1` (documentation-only, from the corrected `main`) | **0** |
+| Release snapshot `v1.0.1` (`2a4b68c`, documentation-only) | **1 line:** the search pattern quoted in this table, corrected on `main` afterwards. The tag was not moved (no force-push) |
 | Historical file contents (older commit trees) | **Contain them** in 34 of 38 commits. Kept by design: those trees are byte-identical to the original, and rewriting them would alter pre-registration-era records |
 
 **AI-assistance disclosure.** Truthful disclosure is kept in the README's "AI assistance" section and in the `Assisted-by: AI coding assistant` commit trailers.
