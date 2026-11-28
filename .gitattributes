@@ -1,0 +1,5 @@
+# Text files are stored with LF and compared after line-ending normalization, so regenerated outputs
+# compare clean on any OS. Scripts are checked out byte-for-byte: run records carry sha256 hashes of
+# script bytes (PROVENANCE.md).
+* text=auto
+*.py -text

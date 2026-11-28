@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Large local artifacts: hashes and sources in scripts/capstone/artifacts.json
+/data/
+/models/
+
+# Full-resolution CLI outputs; the report uses reports/research/capstone_pilot/figures/fig4_demo.png
+reports/research/capstone_pilot/demo/*.png
