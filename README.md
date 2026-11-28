@@ -65,9 +65,9 @@ The weights are not in git. Their sha256 values and sources are in `scripts/caps
 | `audit` | the 13 other run weights in the same folder, plus `models/best_model_densenet_fold{0-4}.pth` (solar checkpoints) | ≈ 1.54 GB | `pilot_hrf.py analyze` (it re-hashes all 16 run weights and the 5 checkpoints) |
 | `data` | HRF archives and `FIVES.rar` | — | see Data |
 
-**Distribution (DR-001 §12.4).** No weight file is distributed publicly. Every file traces back to torchvision's ImageNet DenseNet121 checkpoint, for which no redistribution licence has been identified (see Licences).
-- **`deliverable`:** only by private arrangement with academic evaluators, under written non-commercial terms. Their hashes are published here, so any copy can be verified.
-- **`audit`:** not distributed. The tables regenerate from the committed records without it; only `pilot_hrf.py analyze`'s re-hash of the weights needs it.
+**Distribution (DR-001 §12.5):**
+- **`deliverable`:** to be published as a release asset of this repository, for non-commercial research and educational use, under the weights notice in Licences. Publication awaits owner approval; until then, request the files from the author. The hashes above verify any copy.
+- **`audit`:** not distributed. The SOL weights and solar checkpoints are subject to MAGFiLO's CC BY-NC terms and to Kaggle competition rules that have not been verified. The tables regenerate from the committed records without these files; only `pilot_hrf.py analyze`'s re-hash of the weights needs them.
 
 Place the files at the paths above, then:
 
@@ -150,15 +150,16 @@ This checks that each recorded hash matches a committed version of its script. A
 ## Licences
 
 - **HRF:** CC BY 4.0. **FIVES:** CC BY 4.0. Neither dataset is redistributed.
-- **ImageNet DenseNet121 initialization:** torchvision's `densenet121-a639ec97.pth`, used to initialize the IN arm for training. The solar checkpoints were initialized from it too.
-  - torchvision's BSD-3-Clause licence covers its code, not its weights.
-  - For pretrained weights, torchvision states that they "may have their own licenses or terms and conditions derived from the dataset used for training" and that users must determine their own permission.
-  - ImageNet's Terms of Access limit use of the database to non-commercial research and education.
-  - No licence that grants redistribution of these weights, or of weights fine-tuned from them, has been identified.
-- **Solar checkpoints:** the owner's own models, read-only inputs, trained on MAGFiLO data (CC BY-NC 4.0) under Kaggle competition rules. Neither the checkpoints nor the SOL run weights derived from them are distributed.
-- **Weights trained here (`IN_*`, `SOL_*`):** they carry no licence grant. Labelling them with a licence could not confer rights in the upstream components.
-  - If the author shares the deliverable privately, the author's own contributions are offered for non-commercial research and educational evaluation, only to the extent the author holds rights in them. No rights in third-party components are granted, and recipients must determine their own permission.
-  - HRF (CC BY 4.0) requires attribution: please cite it (below).
+- **ImageNet initialization:** all weights in this project derive from torchvision's DenseNet121 ImageNet parameters (`densenet121-a639ec97.pth`).
+  - **Evidence:** the training code, the configuration embedded in the solar checkpoints, and a layer-by-layer weight comparison (DR-001 §12.5).
+  - **Licence status:** torchvision's BSD-3-Clause licence covers its code, not its weights. torchvision states that pretrained weights "may have their own licenses or terms and conditions derived from the dataset used for training". ImageNet's Terms of Access cover use of the database (non-commercial research and education) and say nothing about trained models.
+  - **What that means:** no explicit prohibition on redistributing models has been found, and no explicit grant either.
+- **Solar checkpoints:** the author's own models, trained by the author from that ImageNet initialization on solar data from a Kaggle competition (MAGFiLO, CC BY-NC 4.0). They are not distributed, and neither are the SOL run weights derived from them, until the competition rules have been checked.
+- **Weights notice (deliverable `IN_b12_r{0,1,2}.pth`):**
+  - Provided for non-commercial research and educational use only.
+  - They were trained on HRF (CC BY 4.0; please cite it, below) from the torchvision ImageNet DenseNet121 initialization.
+  - The author offers their own contributions only to the extent the author holds rights in them. No rights in third-party components are granted or warranted; users must determine whether their use is permitted.
+  - No warranty, and no clinical use. Contact the author for removal requests.
 - **Code and documentation:** MIT (`LICENSE`). The 5 vendored `src/` modules are the author's own code. No third-party code is vendored; dependencies are installed from `requirements.txt` under their own licences.
 
 ## Datasets: please cite

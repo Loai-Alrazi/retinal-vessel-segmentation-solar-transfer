@@ -426,3 +426,51 @@ The Kaggle competition rules could not be retrieved.
 | Public weight release (any tier) | Not recommended. Reconsidered only if torchvision publishes an explicit licence for these weights, or a counsel opinion supports a release |
 
 **Wording.** "Licensed CC BY-NC 4.0" is withdrawn everywhere. The README and the report (§10) now state the four chains and the policy. No run, record, verdict or acceptance criterion changes.
+
+### 12.5 Initialization evidence and the final weight policy (session 6, after the owner's clarification; supersedes §12.4's policy table)
+
+**Trigger.** The owner stated that they trained the solar checkpoints themselves (Antigravity), deleted earlier models and copied none. They asked for the actual initialization to be established, separating historical code defaults from what produced the retained checkpoints. They also asked for explicit restrictions to be separated from unresolved uncertainty.
+
+**Correction.** §12.4 based the solar lineage on the committed training script (source `b15f274`). That commit postdates training, so it shows a code default, not the run itself. The evidence below replaces it.
+
+**Evidence (M).** Read-only. Script `scripts/capstone/init_forensics.py`, output `reports/release/init_forensics.json`. Solar sha256 values were identical before and after.
+
+| Group | Runtime evidence | Encoder conv correlation with `a639ec97` (120 layers) | Status |
+|---|---|---|---|
+| Solar checkpoints (5) | Embedded config `"encoder_weights": "imagenet"`; the ImageNet cache file was created 2026-11-10, and the checkpoints were written 2026-11-22 | Median 0.81–0.83, minimum 0.71, conv0 0.983 | **Established** |
+| IN runs (8) | `pilot_hrf.py` aborts unless the ImageNet weights load | 0.99–1.00 | **Established** |
+| SOL runs (8) | The encoder is loaded strictly from the solar checkpoints | 0.79–0.82 | **Established**, through the solar checkpoints |
+
+**Control:** a random timm initialization correlates with `a639ec97` at 0.001.
+
+**What the evidence does not show.** No original training log survives. The evidence establishes the torchvision ImageNet parameter lineage, not how the file was acquired. Initialization from a mirror of the checkpoint, or from an earlier owner model that itself started from it, would leave the lineage unchanged.
+
+The owner's account and this evidence agree: the owner trained the checkpoints, starting from ImageNet weights.
+
+**Explicit restrictions vs uncertainty.**
+- **No explicit prohibition on redistributing models was found for any group.**
+- **Explicit conditions:**
+  - HRF CC BY 4.0: attribution (IN and SOL);
+  - MAGFiLO CC BY-NC 4.0: attribution and non-commercial use, at dataset level (solar and SOL).
+- **Unresolved:**
+  - torchvision grants no licence for its weights;
+  - whether ImageNet's database terms reach trained weights;
+  - whether trained weights are "adapted material" of their data;
+  - the Kaggle competition rules (unverified). These are the only potential explicit restriction still unchecked.
+
+**Critic.** One Codex round (`data/interim/capstone_pilot/critic_a5c_{brief,out}.md`):
+- **Lineage:** "established to a strong forensic, practical standard", with the narrower wording adopted above.
+- **Restriction table:** concurred.
+- **Deliverable:** recommended the public non-commercial release.
+- **Solar/SOL:** it would share them privately before checking the Kaggle rules. **Rejected.** That would still be distribution, ahead of the one potential explicit restriction left unchecked, and evaluators do not need these files.
+
+**Policy (final).**
+
+| Asset | Decision |
+|---|---|
+| Code, records, hashes | Public under MIT on push |
+| **Deliverable `IN_b12_r{0,1,2}`** | **Public release asset, for non-commercial research and educational use, under the weights notice (README Licences).** No explicit prohibition applies; the use scope honours the narrowest plausible upstream term; the release enables independent use of the CLI. The owner knowingly bears the residual uncertainty, and a removal contact is given. This replaces §12.4's evaluator-only rule, which treated unresolved uncertainty as if it were a restriction |
+| IN w16 (5) | Not released. Same terms would apply, but they have no standalone use |
+| SOL (8), solar checkpoints (5) | Not distributed until the owner archives the exact Kaggle competition rules. If the rules permit, release only for non-commercial use, with MAGFiLO attribution and the same notice |
+
+No run, record, verdict or acceptance criterion changes.
