@@ -285,7 +285,7 @@ Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI repro
 - **FIVES:** CC BY 4.0 (Jin et al., *Scientific Data*, 2022; figshare 19688169), archive md5 `789c80dd5376a82063e27fa49192bac9`. Not redistributed. Test labels are read only by `eval_external.py fives-run`; training labels are unused.
 - **ImageNet DenseNet121 weights:** torchvision's release `densenet121-a639ec97.pth`, loaded into the timm encoder and used only to initialize the IN arm for training. torchvision's code is BSD-3-Clause. The weights derive from ImageNet, whose terms allow non-commercial research and educational use, which covers this capstone.
 - **Solar checkpoints:** the owner's own models, used read-only. The SOL run weights derive from them; the deliverable (IN) weights do not. The solar-derived (audit-tier) weights are not distributed: the source data are CC BY-NC 4.0 under competition terms (DR-001 §12.3).
-- **Code:** the 5 vendored `src/` modules are owner-authored; no AGPL-licensed or unlicensed code was copied; LWNet is cited, not used. Code licence: MIT; deliverable weights: CC BY-NC 4.0 (DR-001 §12.3).
+- **Code:** the 5 vendored `src/` modules are owner-authored; no AGPL-licensed or unlicensed code was copied; LWNet is cited, not used. Code licence: MIT. No weight file is distributed publicly, because no redistribution licence for the torchvision ImageNet initialization has been identified (DR-001 §12.4).
 
 ## 11. Deviations from pre-registration
 

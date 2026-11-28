@@ -384,3 +384,45 @@ No run, record, report verdict or acceptance criterion changes.
 1. Create the remote repository and push.
 2. Publish the deliverable weights.
 3. Optional deletions.
+
+### 12.4 Weight redistribution — resolution (session 6; supersedes the weight and audit rows of §12.3)
+
+**Trigger.** The owner observed that labelling the deliverable weights CC BY-NC 4.0 does not by itself establish a right to redistribute weights initialized from torchvision's ImageNet DenseNet121 checkpoint. **Accepted.**
+
+**Sources.** The fetch layer refused every licence page this session, so the evidence comes from:
+- web search reproducing the torchvision README and docs, and the ImageNet Terms of Access;
+- torchvision 0.21.0's installed `LICENSE`;
+- the HRF and MAGFiLO licences as verified in the selection research.
+
+The Kaggle competition rules could not be retrieved.
+
+**Evidence: four chains of rights, kept separate.**
+1. **Code.** The repository code is owner-authored and MIT. No torchvision code is vendored; the key-remapping loader in `src/` is the author's own.
+2. **Pretrained weights.** torchvision's BSD-3-Clause licence covers its code. For pretrained models it says they "may have their own licenses or terms and conditions derived from the dataset used for training. It is your responsibility to determine whether you have permission to use the models for your use case." No licence for `densenet121-a639ec97.pth` was found.
+3. **Datasets.**
+   - **ImageNet:** non-commercial research and educational use only; sharing only with associates who accept the terms. This is a contract with database recipients, and it says nothing about models.
+   - **HRF:** CC BY 4.0, so attribution is required.
+   - **MAGFiLO:** CC BY-NC 4.0, plus Kaggle competition rules that have not been verified.
+   - **FIVES:** used for evaluation only; nothing was trained on it.
+4. **Fine-tuned weights.** A licensor can license only rights it holds. Whether trained parameters derive legally from an initialization or from training data is unsettled, and uncertainty is not permission. Fine-tuning does not reliably erase that provenance. On-request delivery is still distribution.
+
+**Provenance (M).** All 21 weight files trace back to the torchvision checkpoint:
+- the 8 IN run weights (3 deliverable, 5 audit), directly through `pilot_hrf.py`;
+- the 5 solar checkpoints, through source `b15f274:scripts/train_densenet.py`;
+- the 8 SOL run weights, through the solar checkpoints.
+
+**Critic.** One Codex round, read-only (`data/interim/capstone_pilot/critic_a5b_{brief,out}.md`). It concurred on chains 1–4, on rejecting the "CC BY-NC" label, on on-request delivery counting as distribution, and on the audit-tier block. It recommended no distribution of any tier until there is written clearance or a counsel opinion. **Modified** for the deliverable tier only:
+- Clearance is not practically obtainable. torchvision delegates the question to users, ImageNet issues no clearances for models, and counsel is out of proportion for a course capstone. "Pending clearance" would therefore mean never, even for examiners.
+- The residual risk is a legal-liability choice that only the owner can accept. It is offered as an explicit, narrow authorization, not adopted by default.
+
+**Policy.**
+
+| Asset | Decision |
+|---|---|
+| Code, records, reports, hashes | Public under MIT once the push is authorized. Not affected by the weight question |
+| Deliverable `IN_b12_r{0,1,2}` | **No public release.** Private sharing only with named academic evaluators, under written terms: non-commercial evaluation, no onward redistribution, the provenance notice (README Licences). Allowed only if the owner explicitly accepts the residual risk. **Lead recommendation: accept, for evaluators only.** The scope matches the most restrictive plausible upstream term, ImageNet's non-commercial research and education, and its sharing pattern (recipients bound to the terms). It serves the capstone's real need (examiners running the CLI) at minimal exposure |
+| Audit `IN_w16_*` (5) | Not distributed. As a partial set they serve no verification purpose: `analyze` needs all 21 files, and every table regenerates from the records |
+| Audit `SOL_*` (8) and solar checkpoints (5) | **Not distributed.** On top of the ImageNet question they carry CC BY-NC data and unverified Kaggle rules. Revisited only if the owner archives the exact competition rules and they permit sharing checkpoints |
+| Public weight release (any tier) | Not recommended. Reconsidered only if torchvision publishes an explicit licence for these weights, or a counsel opinion supports a release |
+
+**Wording.** "Licensed CC BY-NC 4.0" is withdrawn everywhere. The README and the report (§10) now state the four chains and the policy. No run, record, verdict or acceptance criterion changes.
