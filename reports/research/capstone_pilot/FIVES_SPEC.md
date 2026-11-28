@@ -123,3 +123,16 @@ Recorded in DR-001 §9.
 | Per-image scoring | about 1.8 CPU-h, run sequentially in the same loop |
 
 Expected wall-clock time is 3.5–4 h. Peak GPU memory is 2.7 GB with all 16 models resident.
+
+## 9. Amendment A4 (2026-11-28, during `fives-run`; no FIVES result, summary or analysis viewed)
+
+**Event.** `fives-run` (owner-approved, started 2026-11-28 with solar sha256 recorded) stopped at test image `122_G` after 121 of 200 images, with this message: `label shape (2048, 2048) or vessel fraction 0.010 implausible`. The cause was an implementation guard added in session 3, `0.01 ≤ in-FOV vessel fraction ≤ 0.5`. It is not part of this protocol; its purpose is to catch misread labels (fraction ≈ 0 or ≈ 1), not to judge quality or performance. The printed value 0.010 is below 0.01, so the true fraction lies in [0.0095, 0.0100). That is consistent with a correctly read sparse annotation.
+
+**Resolution (lead, DR-001 §11).**
+- **The change:** the guard's lower bound becomes **0.001**, ten times below the observed value, so a misread still trips it. The code change is one line; its commit precedes every further prediction.
+- **Why:** keeping the guard would have excluded an image, contrary to §1 (all 200 test images) and §4.6 (scoring against the label binarized at > 127).
+- **Unchanged:** every scoring rule, metric, threshold, model, preprocessing step, subset and image set.
+- **The run resumes write-once** from `122_G`; the 121 completed records are untouched. The total cost stays within the approved 2.35 GPU-h.
+- **Labels:** no label was opened outside `fives-run`. Nothing about `122_G` was viewed beyond the guard message.
+
+**Provenance.** Records 1–121 carry `eval_sha` `9560cde69b469a3e` (`eval_external.py` at `9ceaa79`, CRLF form). The remaining records carry the hash of this amendment's version. `scripts/capstone/check_provenance.py` verifies both.

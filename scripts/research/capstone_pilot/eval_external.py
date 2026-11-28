@@ -371,7 +371,7 @@ def cmd_fives_run(device, approved=False, root=FIVES):
             continue
         rgb = cv2.cvtColor(cv2.imread(str(path), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
         pre, fov, d, scale = preprocess_fives(rgb); gt = read_fives_label(labels[(index, letter)])
-        if gt.shape != fov.shape or not 0.01 <= gt[fov].mean() <= 0.5:  # label-format guard, not a performance check
+        if gt.shape != fov.shape or not 0.001 <= gt[fov].mean() <= 0.5:  # label-format guard, not a performance check (FIVES_SPEC §9)
             raise SystemExit(f"{path.name}: label shape {gt.shape} or vessel fraction {gt[fov].mean():.3f} implausible")
         fov_idx = np.flatnonzero(fov.ravel())
         sample = np.random.default_rng([50000, index, LETTERS.index(letter)]).choice(
