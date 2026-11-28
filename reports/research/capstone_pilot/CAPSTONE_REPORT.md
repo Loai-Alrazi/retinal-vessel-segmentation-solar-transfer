@@ -1,12 +1,12 @@
 # Retinal vessel segmentation with solar-filament transfer: a pre-registered study
 
-**Status:** DRAFT for lead review, 2026-11-28; FIVES run in progress, so every `<<FIVES: …>>` is a placeholder.
+**Status:** final candidate, 2026-11-28 (session 4), pending one critic round. FIVES details are in `FIVES_REPORT.md`.
 **Labels:** **M** = measured, from the run records; **H** = hypothesis, not tested.
 **Sources:** DR-001 (`docs/CAPSTONE_DECISION_RECORD.md`), `C1_C2_SPEC.md`, `STAGE1_REPORT.md`, `C1_C2_REPORT.md`, `c1c2_tables.md`, `FIVES_SPEC.md`, `deliverable_hrf.json`, `demo/06_h.json`; paths relative to `reports/research/capstone_pilot/` unless stated.
 
 ## Abstract
 
-We asked whether a DenseNet121 encoder pretrained for solar H-α filament segmentation (SOL) can replace an ImageNet encoder (IN) for native-resolution retinal vessel segmentation, comparing the two at three training-label budgets on HRF under a pre-registered, matched-decoder, paired-replicate protocol with one shared training recipe. On HRF (M), SOL was HARMFUL with a 1/16-image labelled window (Δ Dice −6.22 pp, 0/5 replicates positive), NOT SUPPORTED with one image (+0.17 pp, no non-inferiority margin pre-registered), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) with 12 images (+0.02 pp). The deliverable, a 3-replicate IN ensemble with flip4 test-time augmentation chosen by a pre-registered validation rule, passed AC2 on HRF 06–15 with mean per-image Dice 0.8149 and full-FOV AUC 0.9847 (M). On the independent FIVES test set, the pre-registered four-claim confirmatory family returned <<FIVES: verdicts for AP w16, AP b12, Dice-harm w16 and Dice-NI b12, with Holm-adjusted p>>, and the deliverable, without retraining, reached <<FIVES: AC4 overall Dice and full-FOV AUC with image-bootstrap CIs>>. Under this shared recipe, no benefit from the solar-filament source was shown at any tested budget and it harmed at the smallest <<FIVES: "; the harm was / was not replicated externally">>; the system is a research segmentation model, not a diagnostic device.
+We asked whether a DenseNet121 encoder pretrained for solar H-α filament segmentation (SOL) can replace an ImageNet encoder (IN) for native-resolution retinal vessel segmentation, comparing the two at three training-label budgets on HRF under a pre-registered, matched-decoder, paired-replicate protocol with one shared training recipe. On HRF (M), SOL was HARMFUL with a 1/16-image labelled window (Δ Dice −6.22 pp, 0/5 replicates positive), NOT SUPPORTED with one image (+0.17 pp, no non-inferiority margin pre-registered), and NOT SUPPORTED but NON-INFERIOR (δ = 1 pp) with 12 images (+0.02 pp). The deliverable, a 3-replicate IN ensemble with flip4 test-time augmentation chosen by a pre-registered validation rule, passed AC2 on HRF 06–15 with mean per-image Dice 0.8149 and full-FOV AUC 0.9847 (M). On the independent FIVES test set (M), none of the four pre-registered external claims was confirmed: AP w16 and AP b12 NOT CONFIRMED, Dice harm w16 NOT REPLICATED, Dice NI b12 NOT SHOWN, with all Holm-adjusted p ≥ 0.29. Between-replicate variance there was an order of magnitude larger than on HRF, so the external test is inconclusive. Without retraining, the deliverable reached Dice 0.402 [0.366, 0.440] and full-FOV AUC 0.874 [0.859, 0.887] on the 200 FIVES test images. A diagnostic-only run without the pre-registered FOV-diameter rescaling scored 25.6 pp higher Dice on 98 of 100 paired images: the rescaling rule, not the domain alone, degraded external performance, although by protocol this changes no choice. Under this shared recipe, no benefit from the solar-filament source was shown at any tested budget; it was harmful at the smallest budget on HRF, and that harm was not replicated externally. The system is a research segmentation model, not a diagnostic device.
 
 ## 1. Question
 
@@ -138,7 +138,7 @@ Verbatim from `C1_C2_REPORT.md` §3:
 
 ![Delta by budget](figures/fig2_delta_by_budget.png)
 
-**Figure 2. SOL − IN by budget, pp (M), with crossed-bootstrap (thick) and replicate-t (thin) 95% CIs.** The dashed −1 pp NI margin applies to w16 and b12 only; b1 had none, and its intervals are estimates. HRF AP is test-informed (it was chosen from Stage 1's test set); b1 AP was exploratory. Budgets also differ in update counts. Each budget is its own test; no interaction was tested. <<FIVES: second row (FIVES Dice and AP, w16 and b12) renders when `fives_summary.json` is COMPLETE>>.
+**Figure 2. SOL − IN by budget, pp (M), with crossed-bootstrap (thick) and replicate-t (thin) 95% CIs.** The dashed −1 pp NI margin applies to w16 and b12 only; b1 had none, and its intervals are estimates. HRF AP is test-informed (it was chosen from Stage 1's test set); b1 AP was exploratory. Budgets also differ in update counts. Each budget is its own test; no interaction was tested. Bottom row: FIVES (subset S, 100 images, no TTA), on y-scales different from HRF's. None of the four FIVES claims is confirmed (§6.3).
 
 ### 6.2 Deliverable and AC2 (M)
 
@@ -160,27 +160,54 @@ Subset S (100 images), Δ = SOL − IN, each run at its own HRF-validation thres
 
 | Claim | Rule | Δ pp [CI boot; CI t], reps > 0 | Verdict | p raw → Holm | Confirmed family-wise |
 |---|---|---|---|---|---|
-| AP w16 | CONFIRMED iff Δ > 0, both CI lows > 0, ≥ 4/5 positive | <<FIVES>> | <<FIVES: CONFIRMED / NOT CONFIRMED>> | <<FIVES>> | <<FIVES>> |
-| AP b12 | same, ≥ 3/3 positive | <<FIVES>> | <<FIVES: CONFIRMED / NOT CONFIRMED>> | <<FIVES>> | <<FIVES>> |
-| Dice-harm w16 | HARM REPLICATED iff both CI highs < 0; two-sided p | <<FIVES>> | <<FIVES: HARM REPLICATED / NOT REPLICATED>> | <<FIVES>> | <<FIVES>> |
-| Dice-NI b12 | NON-INFERIOR iff both CI lows > −1.0 pp; one-sided p, H0: Δ ≤ −1 pp | <<FIVES>> | <<FIVES: NON-INFERIOR / NOT SHOWN>> | <<FIVES>> | <<FIVES>> |
+| AP w16 | CONFIRMED iff Δ > 0, both CI lows > 0, ≥ 4/5 positive | −4.67 [−11.94, +1.84; −15.57, +6.24], 2/5 | **NOT CONFIRMED** | 0.30 → 0.60 | no |
+| AP b12 | same, ≥ 3/3 positive | +8.12 [+4.61, +12.21; −1.84, +18.09], 3/3 | **NOT CONFIRMED** | 0.073 → 0.29 | no |
+| Dice-harm w16 | HARM REPLICATED iff both CI highs < 0; two-sided p | −3.88 [−10.12, +2.47; −13.81, +6.05], 2/5 | **NOT REPLICATED** | 0.34 → 0.60 | no |
+| Dice-NI b12 | NON-INFERIOR iff both CI lows > −1.0 pp; one-sided p, H0: Δ ≤ −1 pp | +6.62 [+0.19, +14.06; −11.43, +24.66], 2/3 | **NOT SHOWN** | 0.11 → 0.32 | no |
 
-Exploratory, no decision: Dice at t = 0.5, AUC, clDice <<FIVES: from `fives_tables.md`>>. External transfer statements cite only this table.
+**Reading (M).** None of the four external claims is confirmed.
+- **w16:** the HRF harm is not replicated. Its point estimate is negative, but both intervals include 0.
+- **b12:** non-inferiority is not shown. The point estimates favour SOL (+6.62 pp Dice; +8.12 pp AP, with 3/3 replicates positive and the crossed-bootstrap interval above 0), but the replicate-t intervals (df = 2) are very wide. No external benefit is claimed.
+- **Variance.** Per-replicate Δ Dice at b12 is −0.06 to +14.35 pp on FIVES, against −0.07 to +0.10 pp on HRF. The external test is therefore **inconclusive**: it neither replicates nor contradicts the HRF verdicts.
+- **Regime.** These contrasts ran under the FOV-diameter rescaling that the diagnostic (§6.5) shows degraded every model on FIVES.
+- **Exploratory, no decision:** Dice at t = 0.5 gives w16 −2.73 pp and b12 +7.33 pp, with wide intervals (`fives_tables.md`).
+
+External transfer statements cite only this table.
 
 ### 6.4 AC4: external test of the deliverable
 
 | Group | n | Dice | Full-FOV AUC | AP | clDice |
 |---|---|---|---|---|---|
-| Overall | 200 | <<FIVES: mean [CI95]>> | <<FIVES>> | <<FIVES>> | <<FIVES>> |
-| AMD / DR / glaucoma / normal | 50 each | <<FIVES>> | <<FIVES>> | <<FIVES>> | <<FIVES>> |
+| **Overall** | 200 | **0.4023 [0.3655, 0.4395]** | **0.8737 [0.8593, 0.8874]** | 0.6548 [0.6179, 0.6906] | 0.4188 [0.3834, 0.4546] |
+| AMD | 50 | 0.4963 [0.4191, 0.5691] | 0.9201 [0.9000, 0.9385] | 0.7736 [0.7144, 0.8251] | 0.5239 [0.4520, 0.5957] |
+| Diabetic retinopathy | 50 | 0.2773 [0.2152, 0.3419] | 0.8507 [0.8267, 0.8736] | 0.5840 [0.5169, 0.6486] | 0.3052 [0.2420, 0.3710] |
+| Glaucoma | 50 | 0.3044 [0.2305, 0.3802] | 0.8118 [0.7757, 0.8464] | 0.4967 [0.4096, 0.5838] | 0.3227 [0.2504, 0.3952] |
+| Normal | 50 | 0.5314 [0.4746, 0.5846] | 0.9121 [0.8928, 0.9290] | 0.7646 [0.7193, 0.8028] | 0.5233 [0.4685, 0.5748] |
+
+**AC4 is met:** the deliverable was tested once on all 200 images, with no retraining, at the pre-registered preprocessing and threshold. Performance falls sharply from HRF (Dice 0.8149, AUC 0.9847). Normal and AMD images score best; DR and glaucoma worst. At a fixed t = 0.5 the mean Dice is 0.4395 (exploratory), so the 0.600 threshold is not the main cause.
 
 ![AC4 by category](figures/fig3_ac4_by_category.png)
 
-**Figure 3. AC4 (M once filled): deliverable Dice and full-FOV AUC on the FIVES test set, overall and per category, with image-bootstrap 95% CIs.** <<FIVES: figure renders after `fives-analyze`>>. There is no pass mark: the model was not trained on FIVES, and the FIVES annotation style differs from HRF's. **These numbers are not evidence for or against transfer**: the deliverable is one arm (IN) with no comparator (DR-001 §9 item 2).
+**Figure 3. AC4 (M): deliverable Dice and full-FOV AUC on the FIVES test set, overall and per category, with image-bootstrap 95% CIs.** There is no pass mark: the model was not trained on FIVES, and the FIVES annotation style differs from HRF's. **These numbers are not evidence for or against transfer**: the deliverable is one arm (IN) with no comparator (DR-001 §9 item 2).
 
 ### 6.5 Native-resolution diagnostic — DIAGNOSTIC ONLY
 
-The deliverable on subset S **without** the FOV-diameter rescaling, i.e. at s = 1. It measures sensitivity to the scale rule, which CLI users meet on non-HRF images. It is never a headline number. <<FIVES: DIAGNOSTIC ONLY — native vs rescaled Dice and full-FOV AUC on S>>.
+The deliverable on subset S **without** the FOV-diameter rescaling, i.e. at s = 1. It measures sensitivity to the scale rule, which CLI users meet on non-HRF images. It is never a headline number.
+
+| On S (100 images), paired | Rescaled (protocol) | Native (diagnostic) | Native − rescaled | Images where native is better |
+|---|---|---|---|---|
+| Dice | 0.3970 | 0.6533 | +25.6 pp [+23.2, +28.1] | 98/100 |
+| Full-FOV AUC | 0.8715 | 0.9523 | +8.1 pp | 100/100 |
+| AP | 0.6490 | 0.8351 | +18.6 pp | 100/100 |
+
+**What the diagnostic shows (M):**
+- Matching the FOV diameter to HRF, which upsamples FIVES by about 1.62×, degraded the model on nearly every image. Even its threshold-free ranking got worse.
+- The overlays (Figure 4) rule out a geometry defect. The failure is under-segmentation without misalignment.
+- **H:** vessel appearance does not scale with FOV diameter across these cameras.
+
+**Consequences:**
+- AC4 and the FIVES contrasts were measured in this degraded regime.
+- By protocol (DR-001 §9 (b), (d)), **no choice changes**. The deliverable and the CLI's default preprocessing stay as pre-registered. Choosing between `--native` and the rescaling default would need a new, separately pre-registered, untouched test set, which is outside this capstone's scope (DR-001 §11.5).
 
 ## 7. Deliverable system
 
@@ -199,7 +226,16 @@ python scripts/capstone/predict_vessels.py data/external/hrf/images/06_h.jpg --n
 
 ![Demo](figures/fig4_demo.png)
 
-**Figure 4. AC5 demo: CLI overlay on HRF 06_h** (deliverable, flip4, threshold 0.600, native resolution, HRF FOV mask). Yellow = TP, red = FP, blue = FN. Left: whole image, downscaled; right: 500 × 500 native-resolution centre crop. **06_h is the best of the 30 HRF test images for the deliverable (Dice 0.885 vs median 0.807) and was not chosen by rule; it is not representative.** It is a test image already used for AC2. <<FIVES: rows for the deliverable's minimum- and lower-median-Dice FIVES images, chosen by rule (DR-001 §11.5 M3)>>.
+**Figure 4. AC5 demo: CLI overlays on images chosen by rule** (DR-001 §11.5 M3: the deliverable's lower-median and minimum Dice).
+- **Rows:**
+  - HRF `12_g` (0.8038) and `09_dr` (0.7097), native resolution with the HRF FOV mask;
+  - FIVES `115_G` (0.4393) and `136_G` (0.0002), with the default FOV-diameter rescaling.
+- **Colours:** yellow = TP, red = FP, blue = FN.
+- **Panels:** left, the whole image downscaled; right, a 500 × 500 native-resolution centre crop.
+- **What it shows:** on FIVES the failure is under-segmentation with no misalignment. `136_G` is a very dark, low-contrast image whose label marks only a few major vessels.
+- **06_h**, the best HRF test image (0.885), is used only as the exact-reproduction check above.
+
+Measured on FIVES: 15.3 s per image (rescaled input), peak 2.0 GB. The CLI reproduced all four record values exactly.
 
 **Environment that produced every result:**
 - Python 3.11.17, torch 2.6.0+cu124, CUDA 12.4, timm 1.0.31;
@@ -210,11 +246,16 @@ python scripts/capstone/predict_vessels.py data/external/hrf/images/06_h.jpg --n
 
 | ID | Criterion (DR-001 §6) | Status | Evidence |
 |---|---|---|---|
-| AC1 | Every number regenerable from JSON records; checkpoint sha256 unchanged | **MET for HRF** (M): integrity checks all true; `summary.json` byte-exact; 16/16 weights re-hash; solar checkpoints unchanged; provenance passes. <<FIVES: `fives-analyze` byte-exact; solar sha256 after the run>> | `capstone_summary.json`, `c1c2_tables.md`, `scripts/capstone/check_provenance.py`, `scripts/capstone/artifacts.json` |
+| AC1 | Every number regenerable from JSON records; checkpoint sha256 unchanged | **MET** (M).
+- **HRF:** integrity checks all true; `summary.json` byte-exact; 16/16 weights re-hash.
+- **FIVES:** 200/200 records; `fives-analyze` and `fives_tables.py` regenerate byte-identically.
+- **Solar checkpoints:** sha256 unchanged before and after FIVES.
+- **Provenance:** 418/418 recorded hashes match committed scripts.
+- **Stage 1 records** carry no script hash. | `capstone_summary.json`, `c1c2_tables.md`, `scripts/capstone/check_provenance.py`, `scripts/capstone/artifacts.json` |
 | AC2 | Full-budget model on HRF 06–15: Dice ≥ 0.80 and full-pixel AUC ≥ 0.975 | **PASS** (0.8149 / 0.9847; pooled 0.8199 / 0.9847) | `deliverable_hrf.json` |
 | AC3 | Transfer tested at ≥ 3 budgets with the pre-registered rule; verdict stated even if null | **MET**: w16 HARMFUL, b1 NOT SUPPORTED, b12 NOT SUPPORTED / NON-INFERIOR | `capstone_summary.json`, `summary.json`, `C1_C2_REPORT.md` §3 |
-| AC4 | External test on a second dataset, no retraining | <<FIVES: REPORTED once `fives_summary.json` status is COMPLETE>> | `fives_summary.json`, `fives_tables.md`, `FIVES_REPORT.md` (pending) |
-| AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET on HRF** (10.2 s, 2.0 GB); <<FIVES: demo images by rule>> | `demo/06_h.json`, `figures/fig4_demo.png` |
+| AC4 | External test on a second dataset, no retraining | **MET** (reported once, no retraining, no pass mark): Dice 0.4023, AUC 0.8737 overall; the confirmatory family is inconclusive | `fives_summary.json`, `fives_tables.md`, `FIVES_REPORT.md` |
+| AC5 | One command runs inference on a fundus image on the 6 GB GPU; demo overlay | **MET**: HRF about 10 s and FIVES 15.3 s per image, peak 2.0 GB; demo images chosen by rule; the CLI reproduces the records exactly | `demo/*.json`, `figures/fig4_demo.png` |
 | AC6 | Limitations, data licences and all deviations documented | **DRAFT** (this report §9–§11), pending one critic round | this file |
 
 ## 9. Limitations
@@ -235,7 +276,9 @@ python scripts/capstone/predict_vessels.py data/external/hrf/images/06_h.jpg --n
 - **Stage 1 differs:** coarser threshold grid, images drawn with replacement, pre-registration not commit-evidenced (§5).
 - **FIVES annotation style** differs from HRF's; AC4 has no pass mark.
 - **FIVES FOV check order:** the first 20 training images by index are all category A; a non-binding extra check covered D, G and N.
-- **Scale rule:** assumes matching FOV diameter matches vessel scale; FIVES images are upsampled about 1.62×. The CLI's default preprocessing for non-HRF images was tested only on FIVES.
+- **Scale rule (M, diagnostic).** Matching the FOV diameter (FIVES upsampled about 1.62×) degraded the model on FIVES: native resolution scored 25.6 pp higher Dice on 98/100 paired images. AC4 and the FIVES contrasts were measured in this degraded regime. The CLI keeps the rescaling default because FIVES may not select preprocessing; `--native` exists, and choosing between the two needs a new untouched test set.
+- **External contrasts inconclusive.** Between-replicate variance on FIVES is an order of magnitude larger than on HRF. With 3–5 replicates, the external test has little power.
+- **Sparse FIVES labels.** In some images only a little of the FOV is labelled as vessel: `122_G` has about 1% of its FOV labelled.
 - **FIVES contrasts** use subset S (100 of 200). Dice-NI is confirmatory only for b12; any other FIVES NI reading is exploratory. One external dataset.
 - **LWNet comparison approximate;** width-stratified recall not computed (§11).
 
@@ -246,8 +289,8 @@ python scripts/capstone/predict_vessels.py data/external/hrf/images/06_h.jpg --n
 - **HRF:** CC BY 4.0 (Budai et al., 2013), obtained from the official FAU page. Not redistributed.
 - **FIVES:** CC BY 4.0 (Jin et al., *Scientific Data*, 2022; figshare 19688169), archive md5 `789c80dd5376a82063e27fa49192bac9`. Not redistributed. Test labels are read only by `eval_external.py fives-run`; training labels are unused.
 - **ImageNet DenseNet121 weights:** torchvision's release `densenet121-a639ec97.pth`, loaded into the timm encoder and used only to initialize the IN arm for training. torchvision's code is BSD-3-Clause. The weights derive from ImageNet, whose terms allow non-commercial research and educational use, which covers this capstone.
-- **Solar checkpoints:** the owner's own models, used read-only. The SOL run weights derive from them; the deliverable (IN) weights do not. The terms of the competition training data for redistributing derived weights: <<owner to confirm>>.
-- **Code:** the 5 vendored `src/` modules are owner-authored; no AGPL-licensed or unlicensed code was copied; LWNet is cited, not used. Repository licence: <<owner to choose>>.
+- **Solar checkpoints:** the owner's own models, used read-only. The SOL run weights derive from them; the deliverable (IN) weights do not. The terms of the competition training data for redistributing derived weights: pending owner decision (DR-001 §11.5 M6).
+- **Code:** the 5 vendored `src/` modules are owner-authored; no AGPL-licensed or unlicensed code was copied; LWNet is cited, not used. Repository licence: pending owner decision (DR-001 §11.5 M6).
 
 ## 11. Deviations from pre-registration
 
