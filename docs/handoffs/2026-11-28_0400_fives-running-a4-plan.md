@@ -40,7 +40,7 @@ Nothing pushed.
 
 ## 5. Assets
 - Solar sha256 is unchanged before and after the first run segment: `data/interim/capstone_pilot/solar_sha_{before,after}_fives.txt`.
-- New-repo drafts in this session's scratchpad (`newrepo/`: `CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `.gitattributes`) and `extract_capstone.sh`. **If the scratchpad is lost, recreate them from DR-001 §11.4.**
+- New-repo drafts (`CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `.gitattributes`) and `extract_capstone.sh` are kept durably in `data/interim/capstone_pilot/newrepo_drafts/` (git-ignored).
 
 ## 6. Active process
 `eval_external.py fives-run --owner-approved` (resumed). Log `data/interim/capstone_pilot/fives_run_resume.log`; the last line is `exit=<rc>`. It writes `reports/research/capstone_pilot/fives/<stem>.json`, 200 expected. It is write-once and resumable: if interrupted, rerun the same command (completed images are skipped). Expected finish ≈ 05:30 +0300.
